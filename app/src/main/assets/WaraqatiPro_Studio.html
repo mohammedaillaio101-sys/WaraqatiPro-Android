@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقتي برو v3.0 | استوديو تصميم الكلايش والأسئلة الامتحانية والطباعة الاحترافية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --bg-app: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #273549;
+    --border-subtle: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --success-hover: #059669;
+    --danger: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-ui: 'Cairo', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    background: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Studio Header */
+  .topbar {
+    min-height: 56px;
+    background: linear-gradient(90deg, #0f172a 0%, #172554 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 14px;
+    gap: 8px;
+    z-index: 50;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: 1px solid #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.5);
+  }
+
+  .brand-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: #fff;
+  }
+
+  .brand-sub {
+    font-size: 10.5px;
+    color: #93c5fd;
+    display: block;
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(15, 23, 42, 0.78);
+    padding: 4px 7px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .btn {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--bg-card-hover);
+    border-color: #64748b;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-indigo {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    border-color: #818cf8;
+    color: #fff;
+  }
+  .btn-indigo:hover { filter: brightness(1.1); }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: #34d399;
+    color: #fff;
+    font-weight: 800;
+    padding: 6px 14px;
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35);
+  }
+  .btn-success:hover { filter: brightness(1.08); }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: #fbbf24;
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+  .btn-danger:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  select, input[type="number"], input[type="text"], textarea {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    outline: none;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    border-color: var(--primary);
+  }
+
+  /* Main 3-Column Studio Layout */
+  .studio-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Right Sidebar: Exam Builder, Presets & Add Elements */
+  .sidebar-right {
+    width: 315px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 10px;
+    gap: 11px;
+  }
+
+  /* Left Sidebar: Properties (Klisha Frame, Watermark & Selected Element) */
+  .sidebar-left {
+    width: 305px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 10px;
+    gap: 11px;
+  }
+
+  .panel-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .panel-section.exam-highlight {
+    background: linear-gradient(180deg, rgba(30, 58, 138, 0.28) 0%, var(--bg-card) 100%);
+    border-color: rgba(96, 165, 250, 0.45);
+  }
+
+  .section-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    padding-bottom: 6px;
+  }
+
+  .section-title span.tag {
+    font-size: 10px;
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .section-title span.tag-gold {
+    font-size: 10px;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fcd34d;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  /* Preset Grid */
+  .presets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .preset-card {
+    background: #0f172a;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    padding: 7px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .preset-card:hover {
+    border-color: var(--primary);
+    background: #172554;
+    transform: translateY(-1px);
+  }
+
+  .preset-preview {
+    height: 40px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preset-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.3;
+  }
+
+  /* Compact Form Grid inside Sidebar */
+  .mini-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .field-box {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .field-box label {
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+
+  .field-box input, .field-box select {
+    width: 100%;
+    padding: 5px 7px;
+    font-size: 11.5px;
+  }
+
+  /* Tool Buttons Grid */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  .tool-btn {
+    background: #0f172a;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    padding: 8px 5px;
+    color: #f1f5f9;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+
+  .tool-btn:hover {
+    border-color: var(--primary);
+    background: #1e293b;
+  }
+
+  .tool-btn .ico {
+    font-size: 17px;
+  }
+
+  .grid-layouts {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .grid-pill {
+    background: #0f172a;
+    border: 1px solid var(--border-subtle);
+    color: #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .grid-pill:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Center Column: Multi-Page Bar + Paper Viewport */
+  .center-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #090d16;
+  }
+
+  .pages-bar {
+    min-height: 40px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 4px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .page-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .page-tab {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .page-tab.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #60a5fa;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+  }
+
+  .workspace {
+    flex: 1;
+    background-color: #090d16;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px;
+    position: relative;
+  }
+
+  .paper-wrapper {
+    transform-origin: top center;
+    transition: transform 0.12s ease-out;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+
+  .paper-sheet {
+    width: 794px;
+    height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    color: #0f172a;
+  }
+
+  /* Frame Overlay SVG inside Paper */
+  .paper-frame-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Watermark Overlay inside Paper */
+  .paper-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .paper-watermark-text {
+    font-size: 64px;
+    font-weight: 900;
+    color: #1e3a8a;
+    transform: rotate(-32deg);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .paper-watermark-img {
+    max-width: 52%;
+    max-height: 52%;
+    object-fit: contain;
+  }
+
+  /* Klisha Header Banner inside Paper */
+  .paper-header-block {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    pointer-events: auto;
+  }
+
+  .header-col {
+    flex: 1;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 700;
+    outline: none;
+    user-select: text;
+    cursor: text;
+    white-space: pre-wrap;
+  }
+  .header-col.right { text-align: right; }
+  .header-col.center {
+    text-align: center;
+    flex: 0.65;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-col.left { text-align: left; }
+
+  .header-emblem {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 900;
+    overflow: hidden;
+    background: rgba(255,255,255,0.85);
+  }
+
+  .header-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Interactive Elements on Paper */
+  .sheet-el {
+    position: absolute;
+    cursor: move;
+    z-index: 10;
+    transition: box-shadow 0.1s;
+  }
+
+  .sheet-el.locked {
+    cursor: default;
+  }
+
+  .sheet-el.selected {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  .sheet-el.selected.locked {
+    outline: 2px dashed #f59e0b;
+  }
+
+  .sheet-el .resize-handle {
+    display: none;
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #2563eb;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    bottom: -7px;
+    left: -7px;
+    cursor: nwse-resize;
+    z-index: 30;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+
+  .sheet-el.selected:not(.locked) .resize-handle {
+    display: block;
+  }
+
+  .el-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .el-text-content {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    user-select: text;
+    cursor: text;
+    padding: 7px 10px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    line-height: 1.55;
+  }
+
+  .el-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+
+  .el-table th, .el-table td {
+    border: 1px solid #334155;
+    padding: 5px 7px;
+    text-align: center;
+    word-wrap: break-word;
+    user-select: text;
+    cursor: text;
+    outline: none;
+  }
+
+  /* Form Controls in Left Sidebar */
+  .prop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-bottom: 7px;
+    font-size: 11.5px;
+  }
+
+  .prop-row label {
+    color: #cbd5e1;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .prop-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+  }
+
+  .color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .swatch {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    border: 2px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .swatch:hover { transform: scale(1.15); border-color: #fff; }
+
+  input[type="color"] {
+    width: 32px;
+    height: 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* Alignment Snap Guides */
+  .snap-line-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(239, 68, 68, 0.75);
+    z-index: 40;
+    display: none;
+    pointer-events: none;
+  }
+  .snap-line-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(239, 68, 68, 0.75);
+    z-index: 40;
+    display: none;
+    pointer-events: none;
+  }
+
+  /* Bottom Status Bar */
+  .statusbar {
+    height: 27px;
+    background: #0f172a;
+    border-top: 1px solid var(--border-subtle);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #3b82f6;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9999;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+</style>
+</head>
+<body>
+
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">و</div>
+      <div>
+        <span class="brand-title">ورقتي برو v3.0 Full Option</span>
+        <span class="brand-sub">استوديو الأسئلة الامتحانية والكلايش والطباعة الاحترافية</span>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <label style="font-size:11.5px;color:#93c5fd;font-weight:700;">الورقة:</label>
+      <select id="paperSizeSelect" onchange="changePaperSize(this.value)">
+        <option value="a4_p">A4 عمودي (210×297 mm)</option>
+        <option value="a4_l">A4 أفقي (297×210 mm)</option>
+        <option value="a5_p">A5 عمودي (148×210 mm)</option>
+        <option value="a5_l">A5 أفقي (210×148 mm)</option>
+        <option value="card">بطاقة / هوية (90×55 mm)</option>
+      </select>
+
+      <button class="btn" onclick="adjustZoom(-0.1)" title="تصغير">➖</button>
+      <span id="zoomLabel" style="font-size:11.5px;font-weight:800;min-width:40px;text-align:center;">70%</span>
+      <button class="btn" onclick="adjustZoom(0.1)" title="تكبير">➕</button>
+      <button class="btn" onclick="fitZoom()" title="ملائمة الشاشة">ملائمة</button>
+    </div>
+
+    <!-- Save & Open Project (.json) -->
+    <div class="toolbar-group">
+      <input type="file" id="projectFileInput" accept=".json,application/json" style="display:none" onchange="handleOpenProject(event)">
+      <button class="btn btn-indigo" onclick="saveProjectJSON()" title="حفظ المشروع للتعديل لاحقاً">💾 حفظ مشروع</button>
+      <button class="btn" onclick="document.getElementById('projectFileInput').click()" title="فتح مشروع محفوظ">📂 فتح</button>
+      <button class="btn" onclick="undoAction()" title="تراجع">↩️ تراجع</button>
+      <button class="btn btn-danger" onclick="clearSheet()" title="مسح عناصر الصفحة">🗑️ مسح</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="btn btn-amber" onclick="exportPNG()">🖼️ صورة PNG</button>
+      <button class="btn btn-primary" onclick="exportPDF()">📄 تصدير PDF</button>
+      <button class="btn btn-success" onclick="printSheetNow()">🖨️ طباعة الآن</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="studio-body">
+
+    <!-- Right Sidebar: Exam Questions Builder, Klisha Presets & Elements -->
+    <aside class="sidebar-right">
+
+      <!-- 1. Exam Templates (4 Ready Presets) -->
+      <div class="panel-section exam-highlight">
+        <div class="section-title">
+          <span>📝 قوالب الأسئلة الامتحانية</span>
+          <span class="tag-gold">4 نماذج وزارية</span>
+        </div>
+        <div class="presets-grid">
+          <div class="preset-card" onclick="applyPreset('exam_ministerial')">
+            <div class="preset-preview" style="border:3px double #1e3a8a;background:#fff;">
+              <span style="font-size:9.5px;color:#1e3a8a;font-weight:900;">نصف / نهاية السنة</span>
+            </div>
+            <div class="preset-name">أسئلة نصف / نهاية السنة (وزارية)</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('exam_monthly')">
+            <div class="preset-preview" style="border:2px solid #0f766e;background:#f0fdfa;">
+              <span style="font-size:9.5px;color:#0f766e;font-weight:900;">امتحان شهري / يومي</span>
+            </div>
+            <div class="preset-name">امتحان شهري / يومي (نموذج أ)</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('exam_two_cols')">
+            <div class="preset-preview" style="border:2px solid #3730a3;background:#eef2ff;">
+              <div style="position:absolute;top:4px;bottom:4px;left:50%;width:1.5px;background:#3730a3;"></div>
+              <span style="font-size:9.5px;color:#3730a3;font-weight:900;">عمودين A4</span>
+            </div>
+            <div class="preset-name">أسئلة مقسومة عمودين (A4)</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('exam_objective')">
+            <div class="preset-preview" style="border:2px solid #b45309;background:#fefce8;">
+              <span style="font-size:9.5px;color:#92400e;font-weight:900;">اختيارات + ✓/✗</span>
+            </div>
+            <div class="preset-name">أسئلة موضوعية (اختيارات وصح/خطأ)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Smart Exam Question Builder -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>🧠 منشئ وإدراج الأسئلة الذكي</span>
+          <span class="tag">ترقيم تلقائي</span>
+        </div>
+
+        <div class="mini-grid-2">
+          <div class="field-box">
+            <label>نوع السؤال:</label>
+            <select id="qTypeSelect">
+              <option value="essay">مقالي / تعاريف / تعاليل</option>
+              <option value="blanks">أكمل الفراغات</option>
+              <option value="truefalse">صح أو خطأ (✓ / ✗)</option>
+              <option value="mcq">اختر من بين الأقواس</option>
+              <option value="match">صل بين القائمة أ وب</option>
+              <option value="branches">فرع أ وفرع ب</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label>الدرجة:</label>
+            <input type="text" id="qGradeInput" value="20 درجة" placeholder="مثال: 20 درجة">
+          </div>
+        </div>
+
+        <div class="mini-grid-2">
+          <div class="field-box">
+            <label>رقم السؤال:</label>
+            <input type="text" id="qNumberInput" value="س1" placeholder="س1">
+          </div>
+          <div class="field-box">
+            <label>عدد الفروع / النقاط:</label>
+            <select id="qBranchesSelect">
+              <option value="1">1 (سؤال مباشر)</option>
+              <option value="2">2 (فرع أ ، ب)</option>
+              <option value="3" selected>3 نقاط / فروع</option>
+              <option value="4">4 نقاط / فروع</option>
+              <option value="5">5 نقاط / فروع</option>
+              <option value="6">6 نقاط / فروع</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-box" style="margin-bottom:7px;">
+          <label>نص منطوق السؤال (اختياري):</label>
+          <input type="text" id="qCustomTitle" placeholder="مثال: عرّف خمساً مما يأتي، أو أجب عن فرعين...">
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:7px;" onclick="insertSmartQuestion()">
+          ➕ إدراج السؤال في الورقة
+        </button>
+      </div>
+
+      <!-- 3. Live Exam Klisha Metadata Updater -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>🏛️ تحديث بيانات الكليشة الفوري</span>
+          <span class="tag">مباشر</span>
+        </div>
+
+        <div class="mini-grid-2">
+          <div class="field-box">
+            <label>المدرسة / المؤسسة:</label>
+            <input type="text" id="metaSchool" value="ثانوية النور للمتفوقين" oninput="syncKlishaMetadata()">
+          </div>
+          <div class="field-box">
+            <label>المادة:</label>
+            <input type="text" id="metaSubject" value="اللغة العربية" oninput="syncKlishaMetadata()">
+          </div>
+          <div class="field-box">
+            <label>الصف:</label>
+            <input type="text" id="metaGrade" value="الثالث المتوسط" oninput="syncKlishaMetadata()">
+          </div>
+          <div class="field-box">
+            <label>الدور:</label>
+            <input type="text" id="metaRound" value="الدور الأول" oninput="syncKlishaMetadata()">
+          </div>
+          <div class="field-box">
+            <label>الوقت:</label>
+            <input type="text" id="metaTime" value="ساعتان" oninput="syncKlishaMetadata()">
+          </div>
+          <div class="field-box">
+            <label>التاريخ:</label>
+            <input type="text" id="metaDate" value="2026 / 5 / 20" oninput="syncKlishaMetadata()">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-top:4px;">
+          <button class="btn" style="flex:1;justify-content:center;font-size:11px;" onclick="addColumnDivider()">│ خط فاصل عمودين</button>
+          <button class="btn" style="flex:1;justify-content:center;font-size:11px;" onclick="addExamFooter()">🔻 تذييل الأسئلة</button>
+        </div>
+      </div>
+
+      <!-- 4. Classic Official & Commercial Presets -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>🎨 قوالب الكلايش الرسمية والتجارية</span>
+          <span class="tag">6 قوالب</span>
+        </div>
+        <div class="presets-grid">
+          <div class="preset-card" onclick="applyPreset('official')">
+            <div class="preset-preview" style="border:3px double #1e3a8a;background:#fff;">
+              <span style="font-size:9.5px;color:#1e3a8a;font-weight:900;">كتاب رسمي</span>
+            </div>
+            <div class="preset-name">كليشة كتاب رسمي</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('invoice')">
+            <div class="preset-preview" style="border:2px solid #0f766e;background:#f0fdfa;">
+              <span style="font-size:9.5px;color:#0f766e;font-weight:900;">فاتورة / عرض</span>
+            </div>
+            <div class="preset-name">كليشة تجارية / فاتورة</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('certificate')">
+            <div class="preset-preview" style="border:3px double #b45309;background:#fefce8;">
+              <span style="font-size:9.5px;color:#92400e;font-weight:900;">★ شهادة تقدير ★</span>
+            </div>
+            <div class="preset-name">شهادة شكر وتقدير</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('study')">
+            <div class="preset-preview" style="border:2px dashed #4f46e5;background:#eef2ff;">
+              <span style="font-size:9.5px;color:#3730a3;font-weight:900;">غلاف ملزمة</span>
+            </div>
+            <div class="preset-name">غلاف ملزمة / محاضرة</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('poster')">
+            <div class="preset-preview" style="border:4px solid #be123c;background:#fff1f2;">
+              <span style="font-size:9.5px;color:#be123c;font-weight:900;">إعلان ملون</span>
+            </div>
+            <div class="preset-name">بوستر / إعلان A4</div>
+          </div>
+
+          <div class="preset-card" onclick="applyPreset('blank')">
+            <div class="preset-preview" style="border:1px solid #cbd5e1;background:#ffffff;">
+              <span style="font-size:9.5px;color:#64748b;font-weight:700;">بدون إطار</span>
+            </div>
+            <div class="preset-name">ورقة حرة بدون إطار</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Add Custom Elements & Photo Grid -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>➕ إضافة عناصر وتوزيع الصور</span>
+        </div>
+        <input type="file" id="imageFileInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event)">
+        <div class="tools-grid">
+          <button class="tool-btn" onclick="document.getElementById('imageFileInput').click()">
+            <span class="ico">🖼️</span>
+            <span>إضافة صور</span>
+          </button>
+          <button class="tool-btn" onclick="addTextElement()">
+            <span class="ico">📝</span>
+            <span>إضافة نص</span>
+          </button>
+          <button class="tool-btn" onclick="addTableElement()">
+            <span class="ico">📊</span>
+            <span>إضافة جدول</span>
+          </button>
+          <button class="tool-btn" onclick="addShapeElement('rect')">
+            <span class="ico">▭</span>
+            <span>إطار / بطاقة</span>
+          </button>
+          <button class="tool-btn" onclick="addShapeElement('circle')">
+            <span class="ico">⚪</span>
+            <span>شكل دائري</span>
+          </button>
+          <button class="tool-btn" onclick="addStampElement()">
+            <span class="ico">💮</span>
+            <span>ختم رسمي</span>
+          </button>
+        </div>
+
+        <div style="margin-top:9px;padding-top:7px;border-top:1px solid rgba(148,163,184,0.15);">
+          <div style="font-size:11px;color:#93c5fd;font-weight:700;margin-bottom:4px;">📐 تقسيم وتوزيع الصور والهويات:</div>
+          <div class="grid-layouts">
+            <button class="grid-pill" onclick="applyPhotoGrid(1)">1 صورة</button>
+            <button class="grid-pill" onclick="applyPhotoGrid(2)">2 صور</button>
+            <button class="grid-pill" onclick="applyPhotoGrid(4)">4 صور</button>
+            <button class="grid-pill" onclick="applyPhotoGrid(6)">6 صور</button>
+            <button class="grid-pill" onclick="applyPhotoGrid(8)">8 هويات</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Center Stage: Multi-Page Control Bar + Paper Canvas -->
+    <div class="center-stage">
+      <div class="pages-bar">
+        <div class="page-tabs" id="pageTabsContainer"></div>
+
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="padding:4px 9px;font-size:11.5px;" onclick="addNewPage()">➕ صفحة جديدة</button>
+          <button class="btn" style="padding:4px 9px;font-size:11.5px;" onclick="duplicateCurrentPage()">📋 تكرار الصفحة</button>
+          <button class="btn btn-danger" id="deletePageBtn" style="padding:4px 8px;font-size:11.5px;" onclick="deleteCurrentPage()">🗑️ حذف</button>
+
+          <span style="color:#475569;margin:0 2px;">|</span>
+          <label style="font-size:11px;color:#93c5fd;font-weight:700;">الخط العام:</label>
+          <select id="globalFontSelect" style="padding:3px 7px;font-size:11.5px;" onchange="changeGlobalFont(this.value)">
+            <option value="Tahoma">Tahoma</option>
+            <option value="Cairo">Cairo (حديث)</option>
+            <option value="Amiri">Amiri (أميري رسمي)</option>
+            <option value="Traditional Arabic">Traditional Arabic</option>
+            <option value="Arial">Arial</option>
+          </select>
+        </div>
+      </div>
+
+      <main class="workspace" id="workspace" onclick="handleWorkspaceClick(event)">
+        <div class="paper-wrapper" id="paperWrapper">
+          <div class="paper-sheet" id="paperSheet">
+            <div class="snap-line-v" id="snapV"></div>
+            <div class="snap-line-h" id="snapH"></div>
+            <svg class="paper-frame-svg" id="paperFrameSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="paper-watermark" id="paperWatermark"></div>
+            <div id="paperHeaderContainer"></div>
+            <div id="elementsContainer"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Left Sidebar: Klisha Frame Designer, Logo, Watermark & Selected Element Properties -->
+    <aside class="sidebar-left">
+
+      <!-- 1. Page Frame, Klisha Header & Logo -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>🖼️ إطار الورقة والكليشة والشعار</span>
+          <span class="tag">9 إطارات</span>
+        </div>
+
+        <div class="prop-row">
+          <label>نوع الإطار:</label>
+          <select id="frameStyleSelect" style="flex:1;" onchange="updatePageFrame('style', this.value)">
+            <option value="none">1. بدون إطار (ورقة نظيفة)</option>
+            <option value="single">2. إطار مفرد أنيق</option>
+            <option value="double">3. إطار مزدوج رسمي</option>
+            <option value="ministry_triple">4. إطار وزاري ثلاثي الخطوط</option>
+            <option value="ornate">5. إطار زخرفي هندسي / إسلامي</option>
+            <option value="certificate">6. إطار شهادات بزوايا مزخرفة</option>
+            <option value="header_banner">7. ترويسة ملونة + إطار محيط</option>
+            <option value="modern_accent">8. إطار عصري بأشرطة علوية وسفلية</option>
+            <option value="dashed">9. إطار متقطع / قسائم</option>
+          </select>
+        </div>
+
+        <div class="prop-row">
+          <label>لون الإطار الأساسي:</label>
+          <input type="color" id="framePrimaryColor" value="#1e3a8a" onchange="updatePageFrame('primaryColor', this.value)">
+        </div>
+        <div class="color-swatches" id="primarySwatches"></div>
+
+        <div class="prop-row">
+          <label>لون الزخرفة / الثانوي:</label>
+          <input type="color" id="frameSecondaryColor" value="#d97706" onchange="updatePageFrame('secondaryColor', this.value)">
+        </div>
+        <div class="color-swatches" id="secondarySwatches"></div>
+
+        <div class="prop-row">
+          <label>لون خلفية الورقة:</label>
+          <input type="color" id="paperBgColor" value="#ffffff" onchange="updatePageFrame('bgColor', this.value)">
+        </div>
+        <div class="color-swatches" id="bgSwatches"></div>
+
+        <div class="prop-row">
+          <label>سُمك الإطار:</label>
+          <input type="range" id="frameThickness" min="1" max="14" value="4" oninput="updatePageFrame('thickness', parseInt(this.value))">
+          <span id="frameThicknessVal" style="min-width:22px;text-align:left;">4</span>
+        </div>
+
+        <div class="prop-row">
+          <label>هامش الإطار:</label>
+          <input type="range" id="frameInset" min="12" max="65" value="28" oninput="updatePageFrame('inset', parseInt(this.value))">
+          <span id="frameInsetVal" style="min-width:22px;text-align:left;">28</span>
+        </div>
+
+        <div class="prop-row">
+          <label>استدارة الزوايا:</label>
+          <input type="range" id="frameRadius" min="0" max="45" value="0" oninput="updatePageFrame('radius', parseInt(this.value))">
+          <span id="frameRadiusVal" style="min-width:22px;text-align:left;">0</span>
+        </div>
+
+        <div class="prop-row" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.15);">
+          <label>ترويسة الكليشة:</label>
+          <button class="btn" id="toggleHeaderBtn" onclick="toggleKlishaHeader()">مفعّلة ✅</button>
+        </div>
+
+        <!-- Klisha Logo Upload -->
+        <div class="prop-row" style="margin-top:4px;">
+          <input type="file" id="klishaLogoInput" accept="image/*" style="display:none" onchange="handleKlishaLogoUpload(event)">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="document.getElementById('klishaLogoInput').click()">🏛️ شعار الكليشة</button>
+          <button class="btn btn-danger" style="padding:5px 8px;" onclick="removeKlishaLogo()" title="إزالة الشعار">✖</button>
+        </div>
+      </div>
+
+      <!-- 2. Watermark Section -->
+      <div class="panel-section">
+        <div class="section-title">
+          <span>💧 العلامة المائية (Watermark)</span>
+          <span class="tag">وسط الورقة</span>
+        </div>
+
+        <div class="prop-row">
+          <input type="text" id="watermarkTextInput" placeholder="اكتب نص العلامة المائية (مثال: وزارة التربية)" style="flex:1;" oninput="updateWatermark('text', this.value)">
+          <input type="file" id="watermarkImgInput" accept="image/*" style="display:none" onchange="handleWatermarkImgUpload(event)">
+          <button class="btn" style="padding:5px 8px;" onclick="document.getElementById('watermarkImgInput').click()" title="رفع صورة كعلامة مائية">🖼️</button>
+          <button class="btn btn-danger" style="padding:5px 7px;" onclick="clearWatermark()" title="مسح العلامة المائية">✖</button>
+        </div>
+
+        <div class="prop-row" style="margin-bottom:0;">
+          <label>شفافية العلامة:</label>
+          <input type="range" id="watermarkOpacity" min="3" max="45" value="12" oninput="updateWatermark('opacity', parseInt(this.value))">
+          <span id="watermarkOpacityVal" style="min-width:30px;text-align:left;">12%</span>
+        </div>
+      </div>
+
+      <!-- 3. Selected Element Properties -->
+      <div class="panel-section" id="elementPropsPanel" style="display:none;">
+        <div class="section-title">
+          <span>⚙️ خصائص العنصر المحدد</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button class="btn" id="lockElBtn" style="padding:2px 8px;font-size:11px;" onclick="toggleLockSelected()">🔓 مفتوح</button>
+            <span class="tag" id="selectedTypeTag">عنصر</span>
+          </div>
+        </div>
+
+        <div class="prop-row">
+          <label>إطار العنصر:</label>
+          <select id="elBorderStyle" style="flex:1;" onchange="updateSelectedEl('borderStyle', this.value)">
+            <option value="none">بدون إطار</option>
+            <option value="solid">إطار مفرد</option>
+            <option value="double">إطار مزدوج</option>
+            <option value="dashed">إطار متقطع</option>
+            <option value="circle">قص دائري / بيضاوي</option>
+          </select>
+        </div>
+
+        <div class="prop-row">
+          <label>لون إطار العنصر:</label>
+          <input type="color" id="elBorderColor" value="#1e3a8a" onchange="updateSelectedEl('borderColor', this.value)">
+          <label>السُمك:</label>
+          <input type="number" id="elBorderWidth" min="0" max="20" value="2" style="width:50px;" onchange="updateSelectedEl('borderWidth', parseInt(this.value)||0)">
+        </div>
+
+        <div class="prop-row">
+          <label>لون خلفية العنصر:</label>
+          <input type="color" id="elBgColor" value="#ffffff" onchange="updateSelectedEl('bgColor', this.value)">
+          <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="updateSelectedEl('bgColor', 'transparent')">شفاف</button>
+        </div>
+
+        <div class="prop-row">
+          <label>تدوير الزوايا:</label>
+          <input type="range" id="elRadius" min="0" max="100" value="0" oninput="updateSelectedEl('radius', parseInt(this.value))">
+        </div>
+
+        <div class="prop-row">
+          <label>تدوير الشكل (°):</label>
+          <input type="range" id="elRotate" min="-180" max="180" value="0" oninput="updateSelectedEl('rotate', parseInt(this.value))">
+        </div>
+
+        <!-- Text-specific controls -->
+        <div id="textSpecificProps" style="display:none;margin-top:7px;padding-top:7px;border-top:1px solid rgba(148,163,184,0.15);">
+          <div class="prop-row">
+            <label>نوع الخط:</label>
+            <select id="elFontFamily" style="flex:1;" onchange="updateSelectedEl('fontFamily', this.value)">
+              <option value="Tahoma">Tahoma</option>
+              <option value="Cairo">Cairo</option>
+              <option value="Amiri">Amiri</option>
+              <option value="Traditional Arabic">Traditional Arabic</option>
+              <option value="Arial">Arial</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <label>حجم الخط:</label>
+            <input type="number" id="elFontSize" min="10" max="120" value="18" style="width:60px;" onchange="updateSelectedEl('fontSize', parseInt(this.value)||18)">
+            <label>لون النص:</label>
+            <input type="color" id="elTextColor" value="#0f172a" onchange="updateSelectedEl('textColor', this.value)">
+          </div>
+          <div class="prop-row">
+            <button class="btn" onclick="toggleTextProp('bold')"><b>B</b> غامق</button>
+            <button class="btn" onclick="updateSelectedEl('align', 'right')">يمين</button>
+            <button class="btn" onclick="updateSelectedEl('align', 'center')">وسط</button>
+            <button class="btn" onclick="updateSelectedEl('align', 'left')">يسار</button>
+          </div>
+        </div>
+
+        <!-- Table-specific controls -->
+        <div id="tableSpecificProps" style="display:none;margin-top:7px;padding-top:7px;border-top:1px solid rgba(148,163,184,0.15);">
+          <div class="prop-row">
+            <button class="btn" onclick="modifyTable('addRow')">+ صف</button>
+            <button class="btn" onclick="modifyTable('delRow')">- صف</button>
+            <button class="btn" onclick="modifyTable('addCol')">+ عمود</button>
+            <button class="btn" onclick="modifyTable('delCol')">- عمود</button>
+          </div>
+          <div class="prop-row">
+            <label>لون ترويسة الجدول:</label>
+            <input type="color" id="elTableHeaderColor" value="#1e3a8a" onchange="updateSelectedEl('tableHeaderColor', this.value)">
+          </div>
+        </div>
+
+        <!-- Element Layer & Delete Actions -->
+        <div style="display:flex;gap:5px;margin-top:9px;padding-top:7px;border-top:1px solid rgba(148,163,184,0.15);">
+          <button class="btn" style="flex:1;justify-content:center;" onclick="duplicateSelected()">📋 تكرار</button>
+          <button class="btn" style="flex:1;justify-content:center;" onclick="bringForward()">⬆️ للأمام</button>
+          <button class="btn btn-danger" style="flex:1;justify-content:center;" onclick="deleteSelected()">🗑️ حذف</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Bottom Status Bar -->
+  <footer class="statusbar">
+    <div id="statusText">جاهز — اختر قالب أسئلة وزارية أو كليشة جاهزة، أو عدّل أي عنصر بحرية تامة.</div>
+    <div id="paperDimsLabel">A4 عمودي | 794 × 1123 px (300 DPI Print Ready)</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// ==================== APPLICATION STATE (MULTI-PAGE) ====================
+const PAPER_SIZES = {
+  a4_p: { w: 794, h: 1123, label: 'A4 عمودي (210×297 mm)', ptW: 595.28, ptH: 841.89 },
+  a4_l: { w: 1123, h: 794, label: 'A4 أفقي (297×210 mm)', ptW: 841.89, ptH: 595.28 },
+  a5_p: { w: 559, h: 794, label: 'A5 عمودي (148×210 mm)', ptW: 419.53, ptH: 595.28 },
+  a5_l: { w: 794, h: 559, label: 'A5 أفقي (210×148 mm)', ptW: 595.28, ptH: 419.53 },
+  card: { w: 680, h: 415, label: 'بطاقة / هوية (90×55 mm)', ptW: 255.12, ptH: 155.91 }
+};
+
+function createDefaultPage() {
+  return {
+    id: 'page_' + Math.random().toString(36).slice(2, 9),
+    fontFamily: 'Tahoma',
+    frame: {
+      style: 'double',
+      primaryColor: '#1e3a8a',
+      secondaryColor: '#d97706',
+      bgColor: '#ffffff',
+      thickness: 4,
+      inset: 28,
+      radius: 0,
+      showHeader: true,
+      logoSrc: null,
+      headerRight: 'جمهورية العراق\nوزارة التربية / المديرية العامة للتربية\nمدرسة: ثانوية النور للمتفوقين',
+      headerCenter: 'و',
+      headerLeft: 'الامتحانات النهائية 2025 - 2026\nالمادة: اللغة العربية | الصف: الثالث المتوسط\nالدور: الأول | الوقت: ساعتان | التاريخ: 2026/5/20'
+    },
+    watermark: {
+      text: '',
+      imgSrc: null,
+      opacity: 12
+    },
+    elements: []
+  };
+}
+
+let state = {
+  paperKey: 'a4_p',
+  zoom: 0.68,
+  pages: [createDefaultPage()],
+  currentPageIdx: 0,
+  selectedId: null
+};
+
+let historyStack = [];
+let loadedImagesCache = {}; // key -> HTMLImageElement
+
+function curPage() {
+  if (!state.pages.length) state.pages = [createDefaultPage()];
+  if (state.currentPageIdx >= state.pages.length) state.currentPageIdx = state.pages.length - 1;
+  return state.pages[state.currentPageIdx];
+}
+
+// ==================== INITIALIZATION ====================
+function init() {
+  initColorSwatches();
+  applyPreset('exam_ministerial', true);
+  fitZoom();
+  window.addEventListener('resize', fitZoom);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Delete' && state.selectedId) {
+      const active = document.activeElement;
+      if (active && (active.isContentEditable || active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+      const el = getSelectedEl();
+      if (el && el.locked) {
+        showToast('العنصر مقفل 🔒 — افتح القفل أولاً لحذفه');
+        return;
+      }
+      deleteSelected();
+    }
+  });
+}
+
+function initColorSwatches() {
+  const primaries = ['#1e3a8a', '#0f766e', '#b45309', '#881337', '#111827', '#4f46e5', '#15803d', '#c2410c', '#475569'];
+  const secondaries = ['#d97706', '#0284c7', '#10b981', '#dc2626', '#64748b', '#9333ea', '#0f172a', '#ffffff'];
+  const bgs = ['#ffffff', '#fdfbf7', '#fefce8', '#f0f9ff', '#f0fdf4', '#fff1f2', '#f8fafc', '#eef2ff'];
+
+  const renderSwatches = (containerId, list, prop) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    list.forEach(hex => {
+      const s = document.createElement('div');
+      s.className = 'swatch';
+      s.style.background = hex;
+      s.title = hex;
+      s.onclick = () => {
+        updatePageFrame(prop, hex);
+        syncFrameControls();
+      };
+      el.appendChild(s);
+    });
+  };
+  renderSwatches('primarySwatches', primaries, 'primaryColor');
+  renderSwatches('secondarySwatches', secondaries, 'secondaryColor');
+  renderSwatches('bgSwatches', bgs, 'bgColor');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function pushHistory() {
+  historyStack.push(JSON.stringify({
+    pages: state.pages,
+    currentPageIdx: state.currentPageIdx,
+    paperKey: state.paperKey
+  }));
+  if (historyStack.length > 25) historyStack.shift();
+}
+
+function undoAction() {
+  if (!historyStack.length) {
+    showToast('لا توجد خطوات سابقة للتراجع');
+    return;
+  }
+  const prev = JSON.parse(historyStack.pop());
+  state.pages = prev.pages;
+  state.currentPageIdx = prev.currentPageIdx;
+  state.paperKey = prev.paperKey;
+  state.selectedId = null;
+  document.getElementById('paperSizeSelect').value = state.paperKey;
+  renderAll();
+  showToast('تم التراجع عن آخر خطوة');
+}
+
+// ==================== MULTI-PAGE MANAGEMENT ====================
+function renderPageTabs() {
+  const container = document.getElementById('pageTabsContainer');
+  container.innerHTML = '';
+  state.pages.forEach((pg, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'page-tab' + (idx === state.currentPageIdx ? ' active' : '');
+    btn.textContent = `📄 صفحة ${idx + 1}`;
+    btn.onclick = () => {
+      state.currentPageIdx = idx;
+      state.selectedId = null;
+      renderAll();
+    };
+    container.appendChild(btn);
+  });
+  document.getElementById('deletePageBtn').style.opacity = state.pages.length > 1 ? '1' : '0.45';
+}
+
+function addNewPage() {
+  pushHistory();
+  const base = curPage();
+  const np = createDefaultPage();
+  np.fontFamily = base.fontFamily;
+  np.frame = JSON.parse(JSON.stringify(base.frame));
+  np.watermark = JSON.parse(JSON.stringify(base.watermark));
+  state.pages.push(np);
+  state.currentPageIdx = state.pages.length - 1;
+  state.selectedId = null;
+  renderAll();
+  showToast(`تمت إضافة صفحة ${state.pages.length}`);
+}
+
+function duplicateCurrentPage() {
+  pushHistory();
+  const copy = JSON.parse(JSON.stringify(curPage()));
+  copy.id = 'page_' + Math.random().toString(36).slice(2, 9);
+  copy.elements.forEach(el => {
+    const oldId = el.id;
+    el.id = uid();
+    if (loadedImagesCache[oldId]) {
+      loadedImagesCache[el.id] = loadedImagesCache[oldId];
+    }
+  });
+  state.pages.splice(state.currentPageIdx + 1, 0, copy);
+  state.currentPageIdx += 1;
+  state.selectedId = null;
+  renderAll();
+  showToast(`تم تكرار الصفحة (صفحة ${state.currentPageIdx + 1})`);
+}
+
+function deleteCurrentPage() {
+  if (state.pages.length <= 1) {
+    showToast('لا يمكن حذف الصفحة الوحيدة — استخدم مسح الكل لتفريغها');
+    return;
+  }
+  pushHistory();
+  state.pages.splice(state.currentPageIdx, 1);
+  if (state.currentPageIdx >= state.pages.length) {
+    state.currentPageIdx = state.pages.length - 1;
+  }
+  state.selectedId = null;
+  renderAll();
+  showToast('تم حذف الصفحة');
+}
+
+function changeGlobalFont(fontName) {
+  pushHistory();
+  const pg = curPage();
+  pg.fontFamily = fontName;
+  pg.elements.forEach(el => {
+    if (el.type === 'text') el.fontFamily = fontName;
+  });
+  renderAll();
+  showToast('تم تغيير الخط العام للصفحة إلى ' + fontName);
+}
+
+// ==================== SAVE & OPEN PROJECT (.JSON) ====================
+async function saveProjectJSON() {
+  const projectData = {
+    app: 'WaraqatiPro_v3_FullOption',
+    savedAt: new Date().toISOString(),
+    paperKey: state.paperKey,
+    pages: state.pages
+  };
+  const jsonStr = JSON.stringify(projectData, null, 2);
+  const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+  const dataUrl = 'data:application/json;base64,' + b64;
+  await triggerDownloadOrSave(dataUrl, 'WaraqatiPro_Project.json', 'Waraqati Project (*.json)');
+}
+
+function handleOpenProject(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.pages || !Array.isArray(parsed.pages) || !parsed.pages.length) {
+        showToast('ملف المشروع غير صالح');
+        return;
+      }
+      pushHistory();
+      state.paperKey = parsed.paperKey || 'a4_p';
+      state.pages = parsed.pages;
+      state.currentPageIdx = 0;
+      state.selectedId = null;
+      document.getElementById('paperSizeSelect').value = state.paperKey;
+      renderAll();
+      fitZoom();
+      showToast('تم فتح المشروع بنجاح (' + state.pages.length + ' صفحة)');
+    } catch (err) {
+      showToast('تعذر قراءة ملف المشروع');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ==================== PAPER SIZE & ZOOM ====================
+function changePaperSize(key) {
+  pushHistory();
+  state.paperKey = key;
+  renderAll();
+  fitZoom();
+}
+
+function adjustZoom(delta) {
+  state.zoom = Math.max(0.25, Math.min(1.5, +(state.zoom + delta).toFixed(2)));
+  applyZoomTransform();
+}
+
+function fitZoom() {
+  const ws = document.getElementById('workspace');
+  const p = PAPER_SIZES[state.paperKey];
+  const availW = ws.clientWidth - 65;
+  const availH = ws.clientHeight - 65;
+  const z = Math.min(availW / p.w, availH / p.h, 1.0);
+  state.zoom = Math.max(0.3, +z.toFixed(2));
+  applyZoomTransform();
+}
+
+function applyZoomTransform() {
+  const p = PAPER_SIZES[state.paperKey];
+  const sheet = document.getElementById('paperSheet');
+  const wrapper = document.getElementById('paperWrapper');
+  sheet.style.width = p.w + 'px';
+  sheet.style.height = p.h + 'px';
+  sheet.style.fontFamily = curPage().fontFamily || 'Tahoma';
+  wrapper.style.width = (p.w * state.zoom) + 'px';
+  wrapper.style.height = (p.h * state.zoom) + 'px';
+  sheet.style.transform = `scale(${state.zoom})`;
+  sheet.style.transformOrigin = 'top right';
+  document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
+  document.getElementById('paperDimsLabel').textContent = `${p.label} | ${p.w} × ${p.h} px | صفحة ${state.currentPageIdx + 1} من ${state.pages.length}`;
+}
+
+// ==================== KLISHA FRAME, LOGO & WATERMARK ====================
+function updatePageFrame(key, val) {
+  curPage().frame[key] = val;
+  renderPaperFrame();
+  renderPaperHeader();
+}
+
+function toggleKlishaHeader() {
+  pushHistory();
+  const f = curPage().frame;
+  f.showHeader = !f.showHeader;
+  syncFrameControls();
+  renderPaperHeader();
+}
+
+function handleKlishaLogoUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    pushHistory();
+    const dataUrl = e.target.result;
+    curPage().frame.logoSrc = dataUrl;
+    const img = new Image();
+    img.src = dataUrl;
+    loadedImagesCache['logo_' + curPage().id] = img;
+    renderPaperHeader();
+    showToast('تم إدراج شعار الكليشة بنجاح');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function removeKlishaLogo() {
+  pushHistory();
+  curPage().frame.logoSrc = null;
+  renderPaperHeader();
+  showToast('تمت إزالة شعار الكليشة');
+}
+
+function updateWatermark(key, val) {
+  const wm = curPage().watermark;
+  wm[key] = val;
+  if (key === 'text' && val) {
+    wm.imgSrc = null;
+  }
+  document.getElementById('watermarkOpacityVal').textContent = wm.opacity + '%';
+  renderWatermark();
+}
+
+function handleWatermarkImgUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    pushHistory();
+    const dataUrl = e.target.result;
+    const wm = curPage().watermark;
+    wm.imgSrc = dataUrl;
+    wm.text = '';
+    document.getElementById('watermarkTextInput').value = '';
+    const img = new Image();
+    img.src = dataUrl;
+    loadedImagesCache['wm_' + curPage().id] = img;
+    renderWatermark();
+    showToast('تمت إضافة صورة العلامة المائية');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function clearWatermark() {
+  pushHistory();
+  const wm = curPage().watermark;
+  wm.text = '';
+  wm.imgSrc = null;
+  document.getElementById('watermarkTextInput').value = '';
+  renderWatermark();
+  showToast('تم مسح العلامة المائية');
+}
+
+function renderWatermark() {
+  const container = document.getElementById('paperWatermark');
+  const wm = curPage().watermark;
+  const op = (wm.opacity || 12) / 100;
+  if (wm.imgSrc) {
+    container.innerHTML = `<img class="paper-watermark-img" src="${wm.imgSrc}" style="opacity:${op};">`;
+  } else if (wm.text && wm.text.trim()) {
+    container.innerHTML = `<div class="paper-watermark-text" style="opacity:${op};font-family:${curPage().fontFamily};">${escapeHtml(wm.text)}</div>`;
+  } else {
+    container.innerHTML = '';
+  }
+}
+
+function syncKlishaMetadata() {
+  const school = document.getElementById('metaSchool').value.trim();
+  const subject = document.getElementById('metaSubject').value.trim();
+  const grade = document.getElementById('metaGrade').value.trim();
+  const round = document.getElementById('metaRound').value.trim();
+  const time = document.getElementById('metaTime').value.trim();
+  const date = document.getElementById('metaDate').value.trim();
+
+  const f = curPage().frame;
+  f.showHeader = true;
+  f.headerRight = `جمهورية العراق\nوزارة التربية / المديرية العامة للتربية\nالمدرسة: ${school}`;
+  f.headerLeft = `المادة: ${subject} | الصف: ${grade}\nالدور: ${round} | الوقت: ${time}\nالتاريخ: ${date}`;
+  syncFrameControls();
+  renderPaperHeader();
+}
+
+function syncFrameControls() {
+  const pg = curPage();
+  const f = pg.frame;
+  const wm = pg.watermark;
+  document.getElementById('globalFontSelect').value = pg.fontFamily || 'Tahoma';
+  document.getElementById('frameStyleSelect').value = f.style;
+  document.getElementById('framePrimaryColor').value = f.primaryColor;
+  document.getElementById('frameSecondaryColor').value = f.secondaryColor;
+  document.getElementById('paperBgColor').value = f.bgColor;
+  document.getElementById('frameThickness').value = f.thickness;
+  document.getElementById('frameThicknessVal').textContent = f.thickness;
+  document.getElementById('frameInset').value = f.inset;
+  document.getElementById('frameInsetVal').textContent = f.inset;
+  document.getElementById('frameRadius').value = f.radius;
+  document.getElementById('frameRadiusVal').textContent = f.radius;
+  document.getElementById('toggleHeaderBtn').textContent = f.showHeader ? 'مفعّلة ✅' : 'مخفية ❌';
+  document.getElementById('watermarkTextInput').value = wm.text || '';
+  document.getElementById('watermarkOpacity').value = wm.opacity || 12;
+  document.getElementById('watermarkOpacityVal').textContent = (wm.opacity || 12) + '%';
+}
+
+function renderPaperFrame() {
+  const p = PAPER_SIZES[state.paperKey];
+  const f = curPage().frame;
+  const sheet = document.getElementById('paperSheet');
+  sheet.style.backgroundColor = f.bgColor;
+
+  const svg = document.getElementById('paperFrameSvg');
+  svg.setAttribute('viewBox', `0 0 ${p.w} ${p.h}`);
+  let markup = '';
+
+  const m = f.inset;
+  const w = p.w - m * 2;
+  const h = p.h - m * 2;
+  const t = f.thickness;
+  const r = f.radius;
+  const c1 = f.primaryColor;
+  const c2 = f.secondaryColor;
+
+  if (f.style === 'single') {
+    markup += `<rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${t}" />`;
+  } else if (f.style === 'double') {
+    const gap = Math.max(6, t + 4);
+    markup += `<rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${t}" />`;
+    markup += `<rect x="${m + gap}" y="${m + gap}" width="${w - gap*2}" height="${h - gap*2}" rx="${Math.max(0, r - 4)}" fill="none" stroke="${c2}" stroke-width="${Math.max(1.5, t * 0.45)}" />`;
+  } else if (f.style === 'ministry_triple') {
+    const g1 = Math.max(5, t + 2);
+    const g2 = g1 + 5;
+    markup += `<rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${t}" />`;
+    markup += `<rect x="${m + g1}" y="${m + g1}" width="${w - g1*2}" height="${h - g1*2}" rx="${Math.max(0, r - 3)}" fill="none" stroke="${c2}" stroke-width="${Math.max(2, t * 0.55)}" />`;
+    markup += `<rect x="${m + g2}" y="${m + g2}" width="${w - g2*2}" height="${h - g2*2}" rx="${Math.max(0, r - 6)}" fill="none" stroke="${c1}" stroke-width="1.5" />`;
+  } else if (f.style === 'dashed') {
+    markup += `<rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${t}" stroke-dasharray="${t*3},${t*2}" />`;
+  } else if (f.style === 'header_banner') {
+    const bannerH = Math.min(130, p.h * 0.14);
+    markup += `<rect x="0" y="0" width="${p.w}" height="${bannerH}" fill="${c1}" />`;
+    markup += `<rect x="0" y="${bannerH}" width="${p.w}" height="${Math.max(4, t)}" fill="${c2}" />`;
+    markup += `<rect x="${m}" y="${bannerH + 16}" width="${w}" height="${p.h - bannerH - 16 - m}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${Math.max(2, t * 0.6)}" />`;
+  } else if (f.style === 'modern_accent') {
+    markup += `<rect x="0" y="0" width="${p.w}" height="${t * 3}" fill="${c1}" />`;
+    markup += `<rect x="0" y="${t * 3}" width="${p.w}" height="${Math.max(3, t)}" fill="${c2}" />`;
+    markup += `<rect x="0" y="${p.h - t * 3}" width="${p.w}" height="${t * 3}" fill="${c1}" />`;
+    markup += `<rect x="${m}" y="${m + t*2}" width="${w}" height="${h - t*4}" rx="${r}" fill="none" stroke="${c1}" stroke-opacity="0.35" stroke-width="1.5" />`;
+  } else if (f.style === 'ornate' || f.style === 'certificate') {
+    const gap = Math.max(8, t + 5);
+    markup += `<rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="${c1}" stroke-width="${t}" />`;
+    markup += `<rect x="${m + gap}" y="${m + gap}" width="${w - gap*2}" height="${h - gap*2}" rx="${Math.max(0, r - 4)}" fill="none" stroke="${c2}" stroke-width="${Math.max(2, t * 0.5)}" />`;
+    const cs = f.style === 'certificate' ? 38 : 28;
+    const corners = [
+      [m, m],
+      [p.w - m - cs, m],
+      [m, p.h - m - cs],
+      [p.w - m - cs, p.h - m - cs]
+    ];
+    corners.forEach(([cx, cy]) => {
+      markup += `<rect x="${cx}" y="${cy}" width="${cs}" height="${cs}" fill="${f.bgColor}" stroke="${c1}" stroke-width="2.5" />`;
+      markup += `<rect x="${cx + 5}" y="${cy + 5}" width="${cs - 10}" height="${cs - 10}" fill="none" stroke="${c2}" stroke-width="2" />`;
+      markup += `<circle cx="${cx + cs/2}" cy="${cy + cs/2}" r="4.5" fill="${c1}" />`;
+    });
+  }
+
+  svg.innerHTML = markup;
+}
+
+function renderPaperHeader() {
+  const container = document.getElementById('paperHeaderContainer');
+  const pg = curPage();
+  const f = pg.frame;
+  if (!f.showHeader) {
+    container.innerHTML = '';
+    return;
+  }
+  const isBanner = f.style === 'header_banner';
+  const topPos = isBanner ? 10 : (f.inset + 12);
+  const sideMargin = isBanner ? 24 : (f.inset + 16);
+  const textColor = isBanner ? '#ffffff' : f.primaryColor;
+  const borderBottom = isBanner ? 'none' : `2px solid ${f.secondaryColor}`;
+
+  const centerContent = f.logoSrc
+    ? `<img src="${f.logoSrc}" alt="Logo">`
+    : `<span contenteditable="true" onblur="curPage().frame.headerCenter = this.innerText">${escapeHtml(f.headerCenter)}</span>`;
+
+  container.innerHTML = `
+    <div class="paper-header-block" id="paperHeaderBlock" style="
+      top: ${topPos}px;
+      left: ${sideMargin}px;
+      right: ${sideMargin}px;
+      color: ${textColor};
+      border-bottom: ${borderBottom};
+      font-family: ${pg.fontFamily};
+    ">
+      <div class="header-col right" contenteditable="true" onblur="curPage().frame.headerRight = this.innerText">${escapeHtml(f.headerRight)}</div>
+      <div class="header-col center">
+        <div class="header-emblem">${centerContent}</div>
+      </div>
+      <div class="header-col left" contenteditable="true" onblur="curPage().frame.headerLeft = this.innerText">${escapeHtml(f.headerLeft)}</div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ==================== EXAM & CLASSIC PRESETS ====================
+function applyPreset(presetKey, silent = false) {
+  if (!silent) pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const ff = pg.fontFamily || 'Tahoma';
+  state.selectedId = null;
+
+  const school = document.getElementById('metaSchool')?.value || 'ثانوية النور للمتفوقين';
+  const subject = document.getElementById('metaSubject')?.value || 'اللغة العربية';
+  const grade = document.getElementById('metaGrade')?.value || 'الثالث المتوسط';
+  const round = document.getElementById('metaRound')?.value || 'الدور الأول';
+  const time = document.getElementById('metaTime')?.value || 'ساعتان';
+  const date = document.getElementById('metaDate')?.value || '2026 / 5 / 20';
+
+  if (presetKey === 'exam_ministerial') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'ministry_triple',
+      primaryColor: '#0f172a',
+      secondaryColor: '#b45309',
+      bgColor: '#ffffff',
+      thickness: 4,
+      inset: 26,
+      radius: 0,
+      showHeader: true,
+      headerRight: `جمهورية العراق\nوزارة التربية / المديرية العامة للتربية\nالمدرسة: ${school}`,
+      headerCenter: 'التربية',
+      headerLeft: `المادة: ${subject} | الصف: ${grade}\nالدور: ${round} | الوقت: ${time}\nالتاريخ: ${date}`
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', isQuestion: false, x: 48, y: 146, w: p.w - 96, h: 38,
+        text: 'ملاحظة: أجب عن أربعة أسئلة فقط، ولكل سؤال ( 25 ) درجة.',
+        fontSize: 15, fontFamily: ff, bold: true, align: 'center', textColor: '#0f172a',
+        bgColor: '#f1f5f9', borderStyle: 'solid', borderColor: '#334155', borderWidth: 1.5, radius: 6, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 196, w: p.w - 96, h: 155,
+        text: 'س1 / عرّف خمساً مما يأتي تعريفاً علمياً دقيقاً:                                                    ( 25 درجة )\n1- ............................................     2- ............................................     3- ............................................\n4- ............................................     5- ............................................     6- ............................................',
+        fontSize: 15.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 365, w: p.w - 96, h: 165,
+        text: 'س2 / علّل أربعاً مما يأتي تعليلاً وافياً:                                                               ( 25 درجة )\nأ- ..........................................................................................................................................\nب- ........................................................................................................................................\nج- .........................................................................................................................................',
+        fontSize: 15.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 545, w: p.w - 96, h: 170,
+        text: 'س3 / أجب عن أحد الفرعين ( أ ) أو ( ب ):                                                            ( 25 درجة )\nفرع ( أ ): اكتب بالتفصيل عن .................................................................................................\nفرع ( ب ): قارن بين كل من ............................................... و ................................................',
+        fontSize: 15.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 730, w: p.w - 96, h: 175,
+        text: 'س4 / املأ الفراغات الآتية بما يناسبها لخمس عبارات فقط:                                          ( 25 درجة )\n1- ......................................................      2- ......................................................\n3- ......................................................      4- ......................................................',
+        fontSize: 15.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: false, x: 48, y: p.h - 115, w: p.w - 96, h: 68,
+        text: 'مع تمنياتنا لكم بالنجاح والتوفيق الدائم\nمدرس المادة: ..................................                              مدير المدرسة: ..................................',
+        fontSize: 14.5, fontFamily: ff, bold: true, align: 'center', textColor: '#0f172a',
+        bgColor: '#f8fafc', borderStyle: 'solid', borderColor: '#cbd5e1', borderWidth: 1, radius: 6, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'exam_monthly') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'double',
+      primaryColor: '#0f766e',
+      secondaryColor: '#f59e0b',
+      bgColor: '#ffffff',
+      thickness: 3,
+      inset: 26,
+      radius: 6,
+      showHeader: true,
+      headerRight: `إدارة ${school}\nالامتحان الشهري / اليومي (نموذج أ)`,
+      headerCenter: 'امتحان',
+      headerLeft: `المادة: ${subject} | الصف: ${grade}\nالتاريخ: ${date}`
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', isQuestion: false, x: 48, y: 144, w: p.w - 96, h: 42,
+        text: 'اسم الطالب الثلاثي: ..................................................   |   الشعبة: ...........   |   الدرجة: ....... / 100',
+        fontSize: 14.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f766e',
+        bgColor: '#f0fdfa', borderStyle: 'solid', borderColor: '#0f766e', borderWidth: 1.5, radius: 6, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 205, w: p.w - 96, h: 210,
+        text: 'س1 / أجب عن الأسئلة الآتية:                                                                          ( 50 درجة )\n1- ..........................................................................................................................................\n2- ..........................................................................................................................................\n3- ..........................................................................................................................................',
+        fontSize: 16, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 440, w: p.w - 96, h: 220,
+        text: 'س2 / اختر الإجابة الصحيحة من بين الأقواس:                                                        ( 50 درجة )\n1- ..................................................  ( الاختيار الأول  ،  الاختيار الثاني  ،  الاختيار الثالث )\n2- ..................................................  ( الاختيار الأول  ،  الاختيار الثاني  ،  الاختيار الثالث )',
+        fontSize: 16, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'exam_two_cols') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'double',
+      primaryColor: '#1e3a8a',
+      secondaryColor: '#0284c7',
+      bgColor: '#ffffff',
+      thickness: 3,
+      inset: 24,
+      radius: 4,
+      showHeader: true,
+      headerRight: `جمهورية العراق — وزارة التربية\n${school}`,
+      headerCenter: 'A4',
+      headerLeft: `المادة: ${subject} | الصف: ${grade}\nالدور: ${round} | التاريخ: ${date}`
+    };
+    const midX = Math.round(p.w / 2);
+    const colW = midX - 52;
+    pg.elements = [
+      // Vertical Center Column Divider
+      {
+        id: uid(), type: 'shape', isDivider: true, x: midX - 2, y: 145, w: 4, h: p.h - 230,
+        bgColor: '#1e3a8a', borderStyle: 'none', borderColor: '#1e3a8a', borderWidth: 0, radius: 2, rotate: 0, locked: false
+      },
+      // Right Column: Q1 - Q3
+      {
+        id: uid(), type: 'text', isQuestion: true, x: midX + 14, y: 152, w: colW, h: p.h - 250,
+        text: 'س1 / عرّف ما يأتي: (15 درجة)\n1- ..............................\n2- ..............................\n\nس2 / علّل ما يأتي: (15 درجة)\n1- ..............................\n2- ..............................\n\nس3 / أكمل الفراغات: (20 درجة)\n1- ..............................\n2- ..............................',
+        fontSize: 14.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      // Left Column: Q4 - Q6
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 38, y: 152, w: colW, h: p.h - 250,
+        text: 'س4 / اختر من بين الأقواس: (15 درجة)\n1- .............. ( أ ، ب ، ج )\n2- .............. ( أ ، ب ، ج )\n\nس5 / ضع علامة (✓) أو (✗): (15 درجة)\n1- .............................. (   )\n2- .............................. (   )\n\nس6 / أجب عن فرع واحد: (20 درجة)\nأ- ..............................\nب- ..............................',
+        fontSize: 14.5, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'exam_objective') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'single',
+      primaryColor: '#1e3a8a',
+      secondaryColor: '#d97706',
+      bgColor: '#ffffff',
+      thickness: 3,
+      inset: 26,
+      radius: 8,
+      showHeader: true,
+      headerRight: `جمهورية العراق — وزارة التربية\n${school}`,
+      headerCenter: 'موضوعي',
+      headerLeft: `المادة: ${subject} | الصف: ${grade}\nالوقت: ${time} | التاريخ: ${date}`
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', isQuestion: true, x: 48, y: 148, w: p.w - 96, h: 255,
+        text: 'س1 / اختر الإجابة الصحيحة من بين الأقواس لكل مما يأتي:                                    ( 50 درجة )\n1- ....................................................   (  أ- ................   ،   ب- ................   ،   ج- ................  )\n2- ....................................................   (  أ- ................   ،   ب- ................   ،   ج- ................  )\n3- ....................................................   (  أ- ................   ،   ب- ................   ،   ج- ................  )\n4- ....................................................   (  أ- ................   ،   ب- ................   ،   ج- ................  )',
+        fontSize: 15, fontFamily: ff, bold: true, align: 'right', textColor: '#0f172a',
+        bgColor: '#f8fafc', borderStyle: 'solid', borderColor: '#cbd5e1', borderWidth: 1, radius: 8, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', isQuestion: false, x: 48, y: 420, w: p.w - 96, h: 36,
+        text: 'س2 / ضع علامة ( ✓ ) أمام العبارة الصحيحة وعلامة ( ✗ ) أمام العبارة الخاطئة:           ( 50 درجة )',
+        fontSize: 15.5, fontFamily: ff, bold: true, align: 'right', textColor: '#1e3a8a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'table', x: 48, y: 462, w: p.w - 96, h: 290,
+        rows: [
+          ['ت', 'العبارة الامتحانية', 'الإجابة ( ✓ / ✗ )'],
+          ['1', '....................................................................................................', ''],
+          ['2', '....................................................................................................', ''],
+          ['3', '....................................................................................................', ''],
+          ['4', '....................................................................................................', ''],
+          ['5', '....................................................................................................', '']
+        ],
+        tableHeaderColor: '#1e3a8a', borderColor: '#334155', borderWidth: 1, bgColor: '#ffffff', radius: 0, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'official') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'double',
+      primaryColor: '#1e3a8a',
+      secondaryColor: '#d97706',
+      bgColor: '#ffffff',
+      thickness: 4,
+      inset: 28,
+      radius: 0,
+      showHeader: true,
+      headerRight: 'جمهورية العراق\nمكتب النور للخدمات العامة\nالعدد: 245 / 2026',
+      headerCenter: 'و',
+      headerLeft: 'Republic of Iraq\nAl-Noor Services Office\nDate: 2026 / 12 / 03'
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', x: 160, y: 165, w: p.w - 320, h: 48,
+        text: 'م / كتاب تأييد ومخاطبة رسمية',
+        fontSize: 22, fontFamily: ff, bold: true, align: 'center', textColor: '#1e3a8a',
+        bgColor: '#eff6ff', borderStyle: 'solid', borderColor: '#bfdbfe', borderWidth: 1, radius: 8, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', x: 65, y: 240, w: p.w - 130, h: 280,
+        text: 'تحية طيبة وبعد...\n\nنود إعلامكم بأنه تم إنجاز كافة المتطلبات الفنية والإدارية الخاصة بالمعاملة أعلاه وفق الضوابط المعتمدة لدينا.\n\nيرجى التفضل بالاطلاع واتخاذ ما يلزم مع فائق الشكر والتقدير.',
+        fontSize: 18, fontFamily: ff, bold: false, align: 'right', textColor: '#0f172a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'stamp', x: 95, y: p.h - 240, w: 145, h: 145,
+        text: 'ختم الإدارة\nمعتمد 2026',
+        borderColor: '#1e3a8a', bgColor: 'transparent', borderWidth: 3, radius: 100, rotate: -10, locked: false
+      },
+      {
+        id: uid(), type: 'text', x: p.w - 280, y: p.h - 210, w: 210, h: 90,
+        text: 'المدير المفوض\nالتوقيع: ......................',
+        fontSize: 17, fontFamily: ff, bold: true, align: 'center', textColor: '#1e3a8a',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'invoice') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'header_banner',
+      primaryColor: '#0f766e',
+      secondaryColor: '#f59e0b',
+      bgColor: '#ffffff',
+      thickness: 4,
+      inset: 26,
+      radius: 8,
+      showHeader: true,
+      headerRight: 'شركة الأفق للتجارة والمقاولات\nبغداد - المنصور | هاتف: 07700000000',
+      headerCenter: 'الأفق',
+      headerLeft: 'AL-OFOQ TRADING CO.\nInvoice # 1084\nDate: 2026-12-03'
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', x: 55, y: 165, w: p.w - 110, h: 46,
+        text: 'فاتورة مبيعات / عرض أسعار رقم (1084) — اسم الزبون: ....................................',
+        fontSize: 16, fontFamily: ff, bold: true, align: 'right', textColor: '#0f766e',
+        bgColor: '#f0fdfa', borderStyle: 'solid', borderColor: '#99f6e4', borderWidth: 1, radius: 6, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'table', x: 55, y: 230, w: p.w - 110, h: 310,
+        rows: [
+          ['ت', 'تفاصيل المادة / الخدمة', 'العدد', 'سعر المفرد', 'المبلغ الإجمالي'],
+          ['1', 'حاسوب محمول Dell Latitude Pro', '2', '850,000', '1,700,000'],
+          ['2', 'طابعة ليزرية ملونة HP LaserJet', '1', '420,000', '420,000'],
+          ['3', 'ورق طباعة A4 فاخر (كرتون)', '5', '35,000', '175,000'],
+          ['', 'المجموع الكلي النهائي', '', '', '2,295,000 دينار']
+        ],
+        tableHeaderColor: '#0f766e', borderColor: '#0f766e', borderWidth: 1, bgColor: '#ffffff', radius: 0, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'certificate') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'certificate',
+      primaryColor: '#881337',
+      secondaryColor: '#d97706',
+      bgColor: '#fefce8',
+      thickness: 5,
+      inset: 30,
+      radius: 4,
+      showHeader: false
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', x: 140, y: 110, w: p.w - 280, h: 65,
+        text: 'شهادة شكر وتقدير',
+        fontSize: 34, fontFamily: ff, bold: true, align: 'center', textColor: '#881337',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#d97706', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', x: 85, y: 210, w: p.w - 170, h: 250,
+        text: 'تتقدم الإدارة بأسمى آيات الشكر والتقدير إلى الأستاذ / السيدة:\n\n[ اكتب الاسم الكامل هنا ]\n\nوذلك تثميناً لجهوده المتميزة وعطائه المثمر وتفانيه في إنجاز المهام الموكلة إليه بأعلى درجات الإتقان، متمنين له دوام التوفيق والنجاح.',
+        fontSize: 20, fontFamily: ff, bold: true, align: 'center', textColor: '#1e293b',
+        bgColor: 'transparent', borderStyle: 'none', borderColor: '#000000', borderWidth: 0, radius: 0, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'stamp', x: p.w / 2 - 70, y: p.h - 230, w: 140, h: 140,
+        text: 'ختم التميز\n2026',
+        borderColor: '#d97706', bgColor: 'transparent', borderWidth: 3, radius: 100, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'study') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'ornate',
+      primaryColor: '#3730a3',
+      secondaryColor: '#0284c7',
+      bgColor: '#f0f9ff',
+      thickness: 4,
+      inset: 28,
+      radius: 10,
+      showHeader: false
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', x: 90, y: 130, w: p.w - 180, h: 90,
+        text: 'ملزمة المحاضرات الدراسية الشاملة\nالعام الدراسي 2026 - 2027',
+        fontSize: 26, fontFamily: ff, bold: true, align: 'center', textColor: '#ffffff',
+        bgColor: '#3730a3', borderStyle: 'double', borderColor: '#93c5fd', borderWidth: 3, radius: 14, rotate: 0, locked: false
+      },
+      {
+        id: uid(), type: 'text', x: 110, y: 260, w: p.w - 220, h: 160,
+        text: 'المادة: ..................................................\nإعداد الأستاذ: ..........................................\nالمرحلة / الصف: .......................................',
+        fontSize: 20, fontFamily: ff, bold: true, align: 'right', textColor: '#1e3a8a',
+        bgColor: '#ffffff', borderStyle: 'solid', borderColor: '#bae6fd', borderWidth: 2, radius: 12, rotate: 0, locked: false
+      }
+    ];
+  } else if (presetKey === 'poster') {
+    pg.frame = {
+      ...pg.frame,
+      style: 'modern_accent',
+      primaryColor: '#be123c',
+      secondaryColor: '#f59e0b',
+      bgColor: '#fff1f2',
+      thickness: 6,
+      inset: 24,
+      radius: 12,
+      showHeader: false
+    };
+    pg.elements = [
+      {
+        id: uid(), type: 'text', x: 80, y: 80, w: p.w - 160, h: 75,
+        text: 'إعلان هام وعروض خاصة لفترة محدودة!',
+        fontSize: 28, fontFamily: ff, bold: true, align: 'center', textColor: '#be123c',
+        bgColor: '#ffffff', borderStyle: 'solid', borderColor: '#fda4af', borderWidth: 2, radius: 12, rotate: 0, locked: false
+      }
+    ];
+  } else {
+    pg.frame = {
+      ...pg.frame,
+      style: 'none',
+      primaryColor: '#1e3a8a',
+      secondaryColor: '#d97706',
+      bgColor: '#ffffff',
+      thickness: 3,
+      inset: 24,
+      radius: 0,
+      showHeader: false
+    };
+    pg.elements = [];
+  }
+
+  renderAll();
+  if (!silent) showToast('تم تطبيق القالب بنجاح');
+}
+
+// ==================== SMART QUESTION BUILDER & EXAM HELPERS ====================
+function insertSmartQuestion() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const qType = document.getElementById('qTypeSelect').value;
+  const qNum = document.getElementById('qNumberInput').value.trim() || 'س1';
+  const qGrade = document.getElementById('qGradeInput').value.trim() || '20 درجة';
+  const branches = parseInt(document.getElementById('qBranchesSelect').value) || 3;
+  const customTitle = document.getElementById('qCustomTitle').value.trim();
+
+  const arabicLetters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+  let titleLine = customTitle;
+  let bodyLines = [];
+
+  if (qType === 'essay') {
+    titleLine = titleLine || 'عرّف أو علّل كلاً مما يأتي:';
+    for (let i = 1; i <= branches; i++) {
+      bodyLines.push(`${i}- ........................................................................................................................`);
+    }
+  } else if (qType === 'blanks') {
+    titleLine = titleLine || 'املأ الفراغات الآتية بما يناسبها:';
+    for (let i = 1; i <= branches; i++) {
+      bodyLines.push(`${i}- ............................................... هو ...............................................`);
+    }
+  } else if (qType === 'truefalse') {
+    titleLine = titleLine || 'ضع علامة ( ✓ ) أمام العبارة الصحيحة وعلامة ( ✗ ) أمام العبارة الخاطئة:';
+    for (let i = 1; i <= branches; i++) {
+      bodyLines.push(`${i}- ..........................................................................................................  (       )`);
+    }
+  } else if (qType === 'mcq') {
+    titleLine = titleLine || 'اختر الإجابة الصحيحة من بين الأقواس لكل مما يأتي:';
+    for (let i = 1; i <= branches; i++) {
+      bodyLines.push(`${i}- ...................................................  (  أ- ............   ،   ب- ............   ،   ج- ............  )`);
+    }
+  } else if (qType === 'match') {
+    titleLine = titleLine || 'صل العبارات في القائمة ( أ ) بما يناسبها في القائمة ( ب ):';
+    bodyLines.push('        القائمة ( أ )                                                        القائمة ( ب )');
+    for (let i = 1; i <= branches; i++) {
+      bodyLines.push(`${i}- ........................................                          ${arabicLetters[i - 1] || i}- ........................................`);
+    }
+  } else if (qType === 'branches') {
+    titleLine = titleLine || 'أجب عن الفروع الآتية:';
+    for (let i = 0; i < Math.min(branches, 6); i++) {
+      bodyLines.push(`فرع ( ${arabicLetters[i]} ): .............................................................................................................`);
+    }
+  }
+
+  const fullText = `${qNum} / ${titleLine}          ( ${qGrade} )\n` + bodyLines.join('\n');
+  const boxH = Math.max(95, 48 + bodyLines.length * 32);
+
+  // Place below existing question elements if possible
+  let maxBottom = 190;
+  pg.elements.forEach(el => {
+    if (el.isQuestion && (el.y + el.h + 14) > maxBottom) {
+      maxBottom = el.y + el.h + 14;
+    }
+  });
+  if (maxBottom + boxH > p.h - 70) {
+    maxBottom = Math.round(p.h / 2 - boxH / 2);
+  }
+
+  const newEl = {
+    id: uid(),
+    type: 'text',
+    isQuestion: true,
+    x: 48,
+    y: maxBottom,
+    w: p.w - 96,
+    h: boxH,
+    text: fullText,
+    fontSize: 15.5,
+    fontFamily: pg.fontFamily || 'Tahoma',
+    bold: true,
+    align: 'right',
+    textColor: '#0f172a',
+    bgColor: 'transparent',
+    borderStyle: 'none',
+    borderColor: '#1e3a8a',
+    borderWidth: 0,
+    radius: 0,
+    rotate: 0,
+    locked: false
+  };
+
+  pg.elements.push(newEl);
+  state.selectedId = newEl.id;
+
+  // Auto-increment question number (e.g. س1 -> س2)
+  const m = qNum.match(/^([^\d]*)(\d+)(.*)$/);
+  if (m) {
+    document.getElementById('qNumberInput').value = `${m[1]}${parseInt(m[2], 10) + 1}${m[3]}`;
+  }
+  document.getElementById('qCustomTitle').value = '';
+
+  renderElements();
+  syncElementPropsPanel();
+  showToast(`تم إدراج ${qNum} في الورقة`);
+}
+
+function addColumnDivider() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const midX = Math.round(p.w / 2);
+  const el = {
+    id: uid(),
+    type: 'shape',
+    isDivider: true,
+    x: midX - 2,
+    y: 150,
+    w: 4,
+    h: p.h - 240,
+    bgColor: pg.frame.primaryColor || '#1e3a8a',
+    borderStyle: 'none',
+    borderColor: pg.frame.primaryColor || '#1e3a8a',
+    borderWidth: 0,
+    radius: 2,
+    rotate: 0,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+  showToast('تمت إضافة خط فاصل العمودين في منتصف الورقة');
+}
+
+function addExamFooter() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const el = {
+    id: uid(),
+    type: 'text',
+    x: 48,
+    y: p.h - 115,
+    w: p.w - 96,
+    h: 68,
+    text: 'مع تمنياتنا لكم بالنجاح والتوفيق الدائم\nمدرس المادة: ..................................                              مدير المدرسة: ..................................',
+    fontSize: 14.5,
+    fontFamily: pg.fontFamily || 'Tahoma',
+    bold: true,
+    align: 'center',
+    textColor: pg.frame.primaryColor || '#0f172a',
+    bgColor: '#f8fafc',
+    borderStyle: 'solid',
+    borderColor: '#cbd5e1',
+    borderWidth: 1,
+    radius: 6,
+    rotate: 0,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+  showToast('تم إدراج تذييل الأسئلة الرسمي');
+}
+
+function clearSheet() {
+  pushHistory();
+  curPage().elements = [];
+  state.selectedId = null;
+  renderElements();
+  syncElementPropsPanel();
+  showToast('تم مسح جميع عناصر الصفحة الحالية');
+}
+
+// ==================== ELEMENTS CREATION & MANAGEMENT ====================
+function uid() {
+  return 'el_' + Math.random().toString(36).slice(2, 9);
+}
+
+function addTextElement() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const el = {
+    id: uid(),
+    type: 'text',
+    x: Math.round(p.w / 2 - 170),
+    y: Math.round(p.h / 2 - 45),
+    w: 340,
+    h: 90,
+    text: 'انقر مرتين لتعديل النص هنا...',
+    fontSize: 20,
+    fontFamily: pg.fontFamily || 'Tahoma',
+    bold: true,
+    align: 'center',
+    textColor: '#0f172a',
+    bgColor: 'transparent',
+    borderStyle: 'none',
+    borderColor: pg.frame.primaryColor,
+    borderWidth: 2,
+    radius: 6,
+    rotate: 0,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function addShapeElement(shapeKind) {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const isCircle = shapeKind === 'circle';
+  const el = {
+    id: uid(),
+    type: 'shape',
+    x: Math.round(p.w / 2 - 110),
+    y: Math.round(p.h / 2 - 110),
+    w: 220,
+    h: 220,
+    bgColor: '#eff6ff',
+    borderStyle: isCircle ? 'circle' : 'double',
+    borderColor: pg.frame.primaryColor,
+    borderWidth: 3,
+    radius: isCircle ? 100 : 12,
+    rotate: 0,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function addStampElement() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const el = {
+    id: uid(),
+    type: 'stamp',
+    x: Math.round(p.w / 2 - 75),
+    y: Math.round(p.h / 2 - 75),
+    w: 150,
+    h: 150,
+    text: 'ختم رسمي\nمعتمد 2026',
+    borderColor: pg.frame.primaryColor || '#1e3a8a',
+    bgColor: 'transparent',
+    borderWidth: 3,
+    radius: 100,
+    rotate: -8,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function addTableElement() {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const el = {
+    id: uid(),
+    type: 'table',
+    x: 70,
+    y: Math.round(p.h / 2 - 100),
+    w: p.w - 140,
+    h: 200,
+    rows: [
+      ['ت', 'البيان / التفاصيل', 'الكمية', 'الملاحظات'],
+      ['1', 'البند الأول', '1', 'جاهز'],
+      ['2', 'البند الثاني', '2', 'مكتمل']
+    ],
+    tableHeaderColor: pg.frame.primaryColor,
+    borderColor: '#334155',
+    borderWidth: 1,
+    bgColor: '#ffffff',
+    radius: 0,
+    rotate: 0,
+    locked: false
+  };
+  pg.elements.push(el);
+  state.selectedId = el.id;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function handleImageUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+
+  files.forEach((file, idx) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target.result;
+      const img = new Image();
+      img.onload = () => {
+        const aspect = img.width / (img.height || 1);
+        let w = Math.min(340, p.w * 0.45);
+        let h = Math.round(w / aspect);
+        if (h > p.h * 0.45) {
+          h = Math.round(p.h * 0.45);
+          w = Math.round(h * aspect);
+        }
+        const elId = uid();
+        loadedImagesCache[elId] = img;
+        const el = {
+          id: elId,
+          type: 'image',
+          src: dataUrl,
+          x: Math.round(p.w / 2 - w / 2 + idx * 24),
+          y: Math.round(p.h / 2 - h / 2 + idx * 24),
+          w,
+          h,
+          bgColor: 'transparent',
+          borderStyle: 'solid',
+          borderColor: pg.frame.primaryColor,
+          borderWidth: 2,
+          radius: 6,
+          rotate: 0,
+          locked: false
+        };
+        pg.elements.push(el);
+        state.selectedId = el.id;
+        renderElements();
+        syncElementPropsPanel();
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = '';
+}
+
+function applyPhotoGrid(count) {
+  pushHistory();
+  const p = PAPER_SIZES[state.paperKey];
+  const pg = curPage();
+  const existingImgs = pg.elements.filter(e => e.type === 'image');
+  const margin = pg.frame.style === 'none' ? 36 : (pg.frame.inset + 26);
+  const topStart = pg.frame.showHeader ? (margin + 95) : margin;
+  const availW = p.w - margin * 2;
+  const availH = p.h - topStart - margin;
+
+  let cols = 1, rows = 1;
+  if (count === 2) { cols = 1; rows = 2; }
+  else if (count === 4) { cols = 2; rows = 2; }
+  else if (count === 6) { cols = 2; rows = 3; }
+  else if (count === 8) { cols = 2; rows = 4; }
+
+  const gap = 16;
+  const cellW = Math.floor((availW - gap * (cols - 1)) / cols);
+  const cellH = Math.floor((availH - gap * (rows - 1)) / rows);
+
+  const nonImgs = pg.elements.filter(e => e.type !== 'image');
+  const newImgs = [];
+  for (let i = 0; i < count; i++) {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const x = margin + c * (cellW + gap);
+    const y = topStart + r * (cellH + gap);
+    if (existingImgs[i]) {
+      newImgs.push({ ...existingImgs[i], x, y, w: cellW, h: cellH });
+    } else if (existingImgs.length === 1) {
+      const cloneId = uid();
+      if (loadedImagesCache[existingImgs[0].id]) {
+        loadedImagesCache[cloneId] = loadedImagesCache[existingImgs[0].id];
+      }
+      newImgs.push({ ...existingImgs[0], id: cloneId, x, y, w: cellW, h: cellH });
+    } else {
+      newImgs.push({
+        id: uid(),
+        type: 'shape',
+        x, y, w: cellW, h: cellH,
+        bgColor: '#f8fafc',
+        borderStyle: 'dashed',
+        borderColor: pg.frame.primaryColor,
+        borderWidth: 2,
+        radius: 8,
+        rotate: 0,
+        locked: false
+      });
+    }
+  }
+  pg.elements = [...nonImgs, ...newImgs];
+  renderElements();
+  showToast(`تم تقسيم الورقة إلى ${count} خانات متساوية`);
+}
+
+// ==================== RENDERING ELEMENTS IN DOM ====================
+function renderAll() {
+  renderPageTabs();
+  applyZoomTransform();
+  syncFrameControls();
+  renderPaperFrame();
+  renderWatermark();
+  renderPaperHeader();
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function renderElements() {
+  const container = document.getElementById('elementsContainer');
+  container.innerHTML = '';
+  const pg = curPage();
+
+  pg.elements.forEach((el, index) => {
+    const div = document.createElement('div');
+    div.className = 'sheet-el'
+      + (el.id === state.selectedId ? ' selected' : '')
+      + (el.locked ? ' locked' : '');
+    div.dataset.id = el.id;
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.width = el.w + 'px';
+    div.style.height = el.h + 'px';
+    div.style.zIndex = 10 + index;
+    div.style.transform = `rotate(${el.rotate || 0}deg)`;
+
+    const inner = document.createElement('div');
+    inner.className = 'el-inner';
+    const isCircle = el.borderStyle === 'circle';
+    inner.style.borderRadius = isCircle ? '50%' : ((el.radius || 0) + 'px');
+    inner.style.backgroundColor = el.bgColor || 'transparent';
+
+    if (el.borderStyle && el.borderStyle !== 'none') {
+      const bType = isCircle ? 'solid' : el.borderStyle;
+      inner.style.border = `${el.borderWidth || 2}px ${bType} ${el.borderColor || '#1e3a8a'}`;
+    }
+
+    if (el.type === 'image') {
+      const img = document.createElement('img');
+      img.src = el.src;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.draggable = false;
+      if (!loadedImagesCache[el.id]) {
+        const cacheImg = new Image();
+        cacheImg.src = el.src;
+        loadedImagesCache[el.id] = cacheImg;
+      }
+      inner.appendChild(img);
+    } else if (el.type === 'text') {
+      const txt = document.createElement('div');
+      txt.className = 'el-text-content';
+      txt.contentEditable = true;
+      txt.innerText = el.text || '';
+      txt.style.fontSize = (el.fontSize || 18) + 'px';
+      txt.style.fontFamily = el.fontFamily || pg.fontFamily || 'Tahoma';
+      txt.style.fontWeight = el.bold ? '800' : '500';
+      txt.style.textAlign = el.align || 'right';
+      txt.style.color = el.textColor || '#0f172a';
+      txt.oninput = () => { el.text = txt.innerText; };
+      txt.onmousedown = (e) => {
+        selectElement(el.id);
+        e.stopPropagation();
+      };
+      inner.appendChild(txt);
+    } else if (el.type === 'stamp') {
+      inner.style.borderRadius = '50%';
+      inner.style.border = `${el.borderWidth || 3}px double ${el.borderColor || '#1e3a8a'}`;
+      inner.style.color = el.borderColor || '#1e3a8a';
+      inner.style.fontWeight = '900';
+      inner.style.fontSize = Math.max(13, Math.round(el.w * 0.11)) + 'px';
+      inner.style.textAlign = 'center';
+      inner.style.padding = '10px';
+      inner.style.whiteSpace = 'pre-wrap';
+      inner.contentEditable = true;
+      inner.innerText = el.text || 'ختم رسمي';
+      inner.oninput = () => { el.text = inner.innerText; };
+      inner.onmousedown = (e) => {
+        selectElement(el.id);
+        e.stopPropagation();
+      };
+    } else if (el.type === 'table') {
+      const tbl = document.createElement('table');
+      tbl.className = 'el-table';
+      tbl.style.fontFamily = pg.fontFamily || 'Tahoma';
+      el.rows.forEach((rowArr, rIdx) => {
+        const tr = document.createElement('tr');
+        rowArr.forEach((cellVal, cIdx) => {
+          const cell = document.createElement(rIdx === 0 ? 'th' : 'td');
+          cell.contentEditable = true;
+          cell.innerText = cellVal;
+          cell.style.borderColor = el.borderColor || '#334155';
+          if (rIdx === 0) {
+            cell.style.backgroundColor = el.tableHeaderColor || '#1e3a8a';
+            cell.style.color = '#ffffff';
+          }
+          cell.oninput = () => { el.rows[rIdx][cIdx] = cell.innerText; };
+          cell.onmousedown = (e) => {
+            selectElement(el.id);
+            e.stopPropagation();
+          };
+          tr.appendChild(cell);
+        });
+        tbl.appendChild(tr);
+      });
+      inner.appendChild(tbl);
+    }
+
+    div.appendChild(inner);
+
+    const handle = document.createElement('div');
+    handle.className = 'resize-handle';
+    handle.onmousedown = (e) => {
+      if (el.locked) return;
+      startResize(e, el);
+    };
+    div.appendChild(handle);
+
+    div.onmousedown = (e) => {
+      if (e.target === handle) return;
+      selectElement(el.id);
+      if (el.locked) return;
+      startDrag(e, el, div);
+    };
+
+    container.appendChild(div);
+  });
+}
+
+function handleWorkspaceClick(e) {
+  if (e.target.id === 'workspace' || e.target.id === 'paperSheet' || e.target.id === 'paperWrapper') {
+    state.selectedId = null;
+    renderElements();
+    syncElementPropsPanel();
+  }
+}
+
+function selectElement(id) {
+  if (state.selectedId === id) return;
+  state.selectedId = id;
+  document.querySelectorAll('.sheet-el').forEach(node => {
+    node.classList.toggle('selected', node.dataset.id === id);
+  });
+  syncElementPropsPanel();
+}
+
+function getSelectedEl() {
+  return curPage().elements.find(e => e.id === state.selectedId) || null;
+}
+
+function toggleLockSelected() {
+  const el = getSelectedEl();
+  if (!el) return;
+  el.locked = !el.locked;
+  renderElements();
+  syncElementPropsPanel();
+  showToast(el.locked ? 'تم قفل موضع العنصر 🔒' : 'تم فتح قفل العنصر 🔓');
+}
+
+function syncElementPropsPanel() {
+  const panel = document.getElementById('elementPropsPanel');
+  const el = getSelectedEl();
+  if (!el) {
+    panel.style.display = 'none';
+    return;
+  }
+  panel.style.display = 'block';
+  const typeNames = { image: 'صورة', text: 'نص / سؤال', shape: 'شكل / إطار', stamp: 'ختم رسمي', table: 'جدول' };
+  document.getElementById('selectedTypeTag').textContent = typeNames[el.type] || 'عنصر';
+  document.getElementById('lockElBtn').textContent = el.locked ? '🔒 مقفل' : '🔓 مفتوح';
+
+  document.getElementById('elBorderStyle').value = el.borderStyle || 'none';
+  document.getElementById('elBorderColor').value = el.borderColor || '#1e3a8a';
+  document.getElementById('elBorderWidth').value = el.borderWidth ?? 2;
+  if (el.bgColor && el.bgColor !== 'transparent') {
+    document.getElementById('elBgColor').value = el.bgColor;
+  }
+  document.getElementById('elRadius').value = el.radius || 0;
+  document.getElementById('elRotate').value = el.rotate || 0;
+
+  document.getElementById('textSpecificProps').style.display = el.type === 'text' ? 'block' : 'none';
+  if (el.type === 'text') {
+    document.getElementById('elFontFamily').value = el.fontFamily || curPage().fontFamily || 'Tahoma';
+    document.getElementById('elFontSize').value = el.fontSize || 18;
+    document.getElementById('elTextColor').value = el.textColor || '#0f172a';
+  }
+
+  document.getElementById('tableSpecificProps').style.display = el.type === 'table' ? 'block' : 'none';
+  if (el.type === 'table') {
+    document.getElementById('elTableHeaderColor').value = el.tableHeaderColor || '#1e3a8a';
+  }
+}
+
+function updateSelectedEl(prop, val) {
+  const el = getSelectedEl();
+  if (!el) return;
+  el[prop] = val;
+  renderElements();
+}
+
+function toggleTextProp(prop) {
+  const el = getSelectedEl();
+  if (!el || el.type !== 'text') return;
+  el[prop] = !el[prop];
+  renderElements();
+}
+
+function modifyTable(action) {
+  const el = getSelectedEl();
+  if (!el || el.type !== 'table') return;
+  pushHistory();
+  const cols = el.rows[0].length;
+  if (action === 'addRow') {
+    el.rows.push(Array(cols).fill('—'));
+    el.h += 36;
+  } else if (action === 'delRow' && el.rows.length > 2) {
+    el.rows.pop();
+    el.h = Math.max(90, el.h - 36);
+  } else if (action === 'addCol') {
+    el.rows.forEach((r, idx) => r.push(idx === 0 ? 'عمود جديد' : '—'));
+  } else if (action === 'delCol' && cols > 2) {
+    el.rows.forEach(r => r.pop());
+  }
+  renderElements();
+}
+
+function duplicateSelected() {
+  const el = getSelectedEl();
+  if (!el) return;
+  pushHistory();
+  const copy = JSON.parse(JSON.stringify(el));
+  copy.id = uid();
+  copy.x += 24;
+  copy.y += 24;
+  copy.locked = false;
+  if (loadedImagesCache[el.id]) {
+    loadedImagesCache[copy.id] = loadedImagesCache[el.id];
+  }
+  curPage().elements.push(copy);
+  state.selectedId = copy.id;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+function bringForward() {
+  const els = curPage().elements;
+  const idx = els.findIndex(e => e.id === state.selectedId);
+  if (idx < 0 || idx === els.length - 1) return;
+  const [item] = els.splice(idx, 1);
+  els.push(item);
+  renderElements();
+}
+
+function deleteSelected() {
+  if (!state.selectedId) return;
+  pushHistory();
+  curPage().elements = curPage().elements.filter(e => e.id !== state.selectedId);
+  state.selectedId = null;
+  renderElements();
+  syncElementPropsPanel();
+}
+
+// ==================== DRAG & RESIZE WITH SMART SNAP ====================
+function startDrag(e, el, domNode) {
+  if (el.locked) return;
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const origX = el.x;
+  const origY = el.y;
+  const p = PAPER_SIZES[state.paperKey];
+  const snapV = document.getElementById('snapV');
+  const snapH = document.getElementById('snapH');
+
+  function onMove(ev) {
+    const dx = (ev.clientX - startX) / state.zoom;
+    const dy = (ev.clientY - startY) / state.zoom;
+    let nx = Math.round(origX + dx);
+    let ny = Math.round(origY + dy);
+
+    const centerX = p.w / 2;
+    const centerY = p.h / 2;
+    if (Math.abs((nx + el.w / 2) - centerX) < 8) {
+      nx = Math.round(centerX - el.w / 2);
+      snapV.style.display = 'block';
+    } else {
+      snapV.style.display = 'none';
+    }
+
+    if (Math.abs((ny + el.h / 2) - centerY) < 8) {
+      ny = Math.round(centerY - el.h / 2);
+      snapH.style.display = 'block';
+    } else {
+      snapH.style.display = 'none';
+    }
+
+    el.x = nx;
+    el.y = ny;
+    domNode.style.left = nx + 'px';
+    domNode.style.top = ny + 'px';
+  }
+
+  function onUp() {
+    snapV.style.display = 'none';
+    snapH.style.display = 'none';
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onUp);
+  }
+
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+}
+
+function startResize(e, el) {
+  if (el.locked) return;
+  e.stopPropagation();
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const origX = el.x;
+  const origW = el.w;
+  const origH = el.h;
+
+  function onMove(ev) {
+    const dx = (startX - ev.clientX) / state.zoom;
+    const dy = (ev.clientY - startY) / state.zoom;
+    const newW = Math.max(36, Math.round(origW + dx));
+    const newH = Math.max(24, Math.round(origH + dy));
+    el.x = origX - (newW - origW);
+    el.w = newW;
+    el.h = newH;
+    renderElements();
+  }
+
+  function onUp() {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onUp);
+  }
+
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+}
+
+// ==================== HIGH-DPI 300-DPI CANVAS RENDERER (ALL PAGES) ====================
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function drawMultilineText(ctx, text, x, y, maxW, lineH, align) {
+  const paragraphs = String(text || '').split('\n');
+  let curY = y;
+  paragraphs.forEach(para => {
+    const words = para.split(' ');
+    let line = '';
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line ? (line + ' ' + words[i]) : words[i];
+      if (ctx.measureText(testLine).width > maxW && line) {
+        drawAlignedLine(ctx, line, x, curY, maxW, align);
+        curY += lineH;
+        line = words[i];
+      } else {
+        line = testLine;
+      }
+    }
+    drawAlignedLine(ctx, line, x, curY, maxW, align);
+    curY += lineH;
+  });
+}
+
+function drawAlignedLine(ctx, line, x, y, maxW, align) {
+  if (align === 'center') {
+    ctx.textAlign = 'center';
+    ctx.fillText(line, x + maxW / 2, y);
+  } else if (align === 'left') {
+    ctx.textAlign = 'left';
+    ctx.fillText(line, x, y);
+  } else {
+    ctx.textAlign = 'right';
+    ctx.fillText(line, x + maxW, y);
+  }
+}
+
+function loadCachedImage(cacheKey, src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const cached = loadedImagesCache[cacheKey];
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      return resolve(cached);
+    }
+    const img = new Image();
+    img.onload = () => {
+      loadedImagesCache[cacheKey] = img;
+      resolve(img);
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function renderPageToHighResCanvas(pg, scale = 3) {
+  const p = PAPER_SIZES[state.paperKey];
+  const f = pg.frame;
+  const pageFont = pg.fontFamily || 'Tahoma';
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(p.w * scale);
+  canvas.height = Math.round(p.h * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  // 1. Paper Background
+  ctx.fillStyle = f.bgColor || '#ffffff';
+  ctx.fillRect(0, 0, p.w, p.h);
+
+  // 2. Decorative Klisha Frame (All 9 Styles)
+  const m = f.inset;
+  const w = p.w - m * 2;
+  const h = p.h - m * 2;
+  const t = f.thickness;
+  const r = f.radius;
+  const c1 = f.primaryColor;
+  const c2 = f.secondaryColor;
+
+  ctx.save();
+  if (f.style === 'single') {
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = t;
+    roundRectPath(ctx, m, m, w, h, r);
+    ctx.stroke();
+  } else if (f.style === 'double') {
+    const gap = Math.max(6, t + 4);
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = t;
+    roundRectPath(ctx, m, m, w, h, r);
+    ctx.stroke();
+
+    ctx.strokeStyle = c2;
+    ctx.lineWidth = Math.max(1.5, t * 0.45);
+    roundRectPath(ctx, m + gap, m + gap, w - gap * 2, h - gap * 2, Math.max(0, r - 4));
+    ctx.stroke();
+  } else if (f.style === 'ministry_triple') {
+    const g1 = Math.max(5, t + 2);
+    const g2 = g1 + 5;
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = t;
+    roundRectPath(ctx, m, m, w, h, r);
+    ctx.stroke();
+
+    ctx.strokeStyle = c2;
+    ctx.lineWidth = Math.max(2, t * 0.55);
+    roundRectPath(ctx, m + g1, m + g1, w - g1 * 2, h - g1 * 2, Math.max(0, r - 3));
+    ctx.stroke();
+
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, m + g2, m + g2, w - g2 * 2, h - g2 * 2, Math.max(0, r - 6));
+    ctx.stroke();
+  } else if (f.style === 'dashed') {
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = t;
+    ctx.setLineDash([t * 3, t * 2]);
+    roundRectPath(ctx, m, m, w, h, r);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (f.style === 'header_banner') {
+    const bannerH = Math.min(130, p.h * 0.14);
+    ctx.fillStyle = c1;
+    ctx.fillRect(0, 0, p.w, bannerH);
+    ctx.fillStyle = c2;
+    ctx.fillRect(0, bannerH, p.w, Math.max(4, t));
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = Math.max(2, t * 0.6);
+    roundRectPath(ctx, m, bannerH + 16, w, p.h - bannerH - 16 - m, r);
+    ctx.stroke();
+  } else if (f.style === 'modern_accent') {
+    ctx.fillStyle = c1;
+    ctx.fillRect(0, 0, p.w, t * 3);
+    ctx.fillStyle = c2;
+    ctx.fillRect(0, t * 3, p.w, Math.max(3, t));
+    ctx.fillStyle = c1;
+    ctx.fillRect(0, p.h - t * 3, p.w, t * 3);
+    ctx.strokeStyle = c1;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, m, m + t * 2, w, h - t * 4, r);
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
+  } else if (f.style === 'ornate' || f.style === 'certificate') {
+    const gap = Math.max(8, t + 5);
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = t;
+    roundRectPath(ctx, m, m, w, h, r);
+    ctx.stroke();
+
+    ctx.strokeStyle = c2;
+    ctx.lineWidth = Math.max(2, t * 0.5);
+    roundRectPath(ctx, m + gap, m + gap, w - gap * 2, h - gap * 2, Math.max(0, r - 4));
+    ctx.stroke();
+
+    const cs = f.style === 'certificate' ? 38 : 28;
+    const corners = [
+      [m, m],
+      [p.w - m - cs, m],
+      [m, p.h - m - cs],
+      [p.w - m - cs, p.h - m - cs]
+    ];
+    corners.forEach(([cx, cy]) => {
+      ctx.fillStyle = f.bgColor || '#ffffff';
+      ctx.fillRect(cx, cy, cs, cs);
+      ctx.strokeStyle = c1;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(cx, cy, cs, cs);
+      ctx.strokeStyle = c2;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx + 5, cy + 5, cs - 10, cs - 10);
+      ctx.fillStyle = c1;
+      ctx.beginPath();
+      ctx.arc(cx + cs / 2, cy + cs / 2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+  ctx.restore();
+
+  // 3. Watermark (Center of Paper)
+  const wm = pg.watermark;
+  if (wm && (wm.imgSrc || (wm.text && wm.text.trim()))) {
+    ctx.save();
+    ctx.globalAlpha = (wm.opacity || 12) / 100;
+    if (wm.imgSrc) {
+      const wmImg = await loadCachedImage('wm_' + pg.id, wm.imgSrc);
+      if (wmImg) {
+        const maxSide = Math.min(p.w, p.h) * 0.52;
+        const ratio = Math.min(maxSide / wmImg.naturalWidth, maxSide / wmImg.naturalHeight);
+        const dw = wmImg.naturalWidth * ratio;
+        const dh = wmImg.naturalHeight * ratio;
+        ctx.drawImage(wmImg, (p.w - dw) / 2, (p.h - dh) / 2, dw, dh);
+      }
+    } else if (wm.text && wm.text.trim()) {
+      ctx.translate(p.w / 2, p.h / 2);
+      ctx.rotate((-32 * Math.PI) / 180);
+      ctx.fillStyle = c1 || '#1e3a8a';
+      ctx.font = `bold 64px "${pageFont}", Tahoma, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(wm.text.trim(), 0, 0);
+    }
+    ctx.restore();
+  }
+
+  // 4. Klisha Header Block + Uploaded Logo
+  if (f.showHeader) {
+    const isBanner = f.style === 'header_banner';
+    const topPos = isBanner ? 16 : (f.inset + 16);
+    const sideMargin = isBanner ? 26 : (f.inset + 18);
+    const headerW = p.w - sideMargin * 2;
+    const headerColor = isBanner ? '#ffffff' : f.primaryColor;
+
+    ctx.save();
+    ctx.fillStyle = headerColor;
+    ctx.font = `bold 12.5px "${pageFont}", Tahoma, Arial, sans-serif`;
+    ctx.textBaseline = 'top';
+    drawMultilineText(ctx, f.headerRight, sideMargin, topPos + 4, headerW * 0.39, 19, 'right');
+    drawMultilineText(ctx, f.headerLeft, sideMargin + headerW * 0.61, topPos + 4, headerW * 0.39, 19, 'left');
+
+    const embX = p.w / 2;
+    const embY = topPos + 32;
+    const embR = 27;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(embX, embY, embR, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fill();
+    ctx.strokeStyle = headerColor;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    if (f.logoSrc) {
+      const logoImg = await loadCachedImage('logo_' + pg.id, f.logoSrc);
+      if (logoImg) {
+        ctx.clip();
+        const scaleLogo = Math.min((embR * 1.85) / logoImg.naturalWidth, (embR * 1.85) / logoImg.naturalHeight);
+        const lw = logoImg.naturalWidth * scaleLogo;
+        const lh = logoImg.naturalHeight * scaleLogo;
+        ctx.drawImage(logoImg, embX - lw / 2, embY - lh / 2, lw, lh);
+      }
+    } else {
+      ctx.fillStyle = headerColor;
+      ctx.font = `bold 17px "${pageFont}", Tahoma, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(f.headerCenter || 'و', embX, embY + 1);
+    }
+    ctx.restore();
+
+    if (!isBanner) {
+      ctx.strokeStyle = f.secondaryColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sideMargin, topPos + 72);
+      ctx.lineTo(p.w - sideMargin, topPos + 72);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 5. Render All Elements in Z-order
+  for (const el of pg.elements) {
+    ctx.save();
+    const cx = el.x + el.w / 2;
+    const cy = el.y + el.h / 2;
+    ctx.translate(cx, cy);
+    ctx.rotate(((el.rotate || 0) * Math.PI) / 180);
+    const lx = -el.w / 2;
+    const ly = -el.h / 2;
+
+    const isCircle = el.borderStyle === 'circle' || el.type === 'stamp';
+    const rad = isCircle ? Math.min(el.w, el.h) / 2 : (el.radius || 0);
+
+    ctx.save();
+    if (isCircle) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, el.w / 2, el.h / 2, 0, 0, Math.PI * 2);
+      ctx.closePath();
+    } else {
+      roundRectPath(ctx, lx, ly, el.w, el.h, rad);
+    }
+
+    if (el.bgColor && el.bgColor !== 'transparent') {
+      ctx.fillStyle = el.bgColor;
+      ctx.fill();
+    }
+    ctx.clip();
+
+    if (el.type === 'image') {
+      const img = await loadCachedImage(el.id, el.src);
+      if (img) {
+        const scaleFit = Math.max(el.w / img.naturalWidth, el.h / img.naturalHeight);
+        const dw = img.naturalWidth * scaleFit;
+        const dh = img.naturalHeight * scaleFit;
+        ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      }
+    } else if (el.type === 'text') {
+      ctx.fillStyle = el.textColor || '#0f172a';
+      const fs = el.fontSize || 18;
+      const elFont = el.fontFamily || pageFont;
+      ctx.font = `${el.bold ? 'bold' : 'normal'} ${fs}px "${elFont}", Tahoma, Arial, sans-serif`;
+      ctx.textBaseline = 'top';
+      drawMultilineText(ctx, el.text, lx + 10, ly + 7, el.w - 20, Math.round(fs * 1.5), el.align || 'right');
+    } else if (el.type === 'stamp') {
+      ctx.fillStyle = el.borderColor || '#1e3a8a';
+      const fs = Math.max(13, Math.round(el.w * 0.11));
+      ctx.font = `bold ${fs}px "${pageFont}", Tahoma, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lines = String(el.text || '').split('\n');
+      const startY = -((lines.length - 1) * (fs * 1.35)) / 2;
+      lines.forEach((ln, idx) => ctx.fillText(ln, 0, startY + idx * fs * 1.35));
+    } else if (el.type === 'table') {
+      const rCount = el.rows.length;
+      const cCount = el.rows[0].length;
+      const rowH = el.h / rCount;
+      const colW = el.w / cCount;
+      el.rows.forEach((rowArr, rIdx) => {
+        rowArr.forEach((cellVal, cIdx) => {
+          const cellX = lx + cIdx * colW;
+          const cellY = ly + rIdx * rowH;
+          if (rIdx === 0) {
+            ctx.fillStyle = el.tableHeaderColor || '#1e3a8a';
+            ctx.fillRect(cellX, cellY, colW, rowH);
+          }
+          ctx.strokeStyle = el.borderColor || '#334155';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(cellX, cellY, colW, rowH);
+
+          ctx.fillStyle = rIdx === 0 ? '#ffffff' : '#0f172a';
+          ctx.font = `${rIdx === 0 ? 'bold' : 'normal'} 13px "${pageFont}", Tahoma, Arial, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(cellVal || ''), cellX + colW / 2, cellY + rowH / 2, colW - 8);
+        });
+      });
+    }
+    ctx.restore();
+
+    // Draw Element Border
+    if ((el.borderStyle && el.borderStyle !== 'none') || el.type === 'stamp') {
+      const bw = el.borderWidth || (el.type === 'stamp' ? 3 : 2);
+      ctx.strokeStyle = el.borderColor || '#1e3a8a';
+      ctx.lineWidth = bw;
+      if (el.borderStyle === 'dashed') ctx.setLineDash([bw * 3, bw * 2]);
+      if (isCircle) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, el.w / 2, el.h / 2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        if (el.type === 'stamp' || el.borderStyle === 'double') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, Math.max(4, el.w / 2 - bw - 3), Math.max(4, el.h / 2 - bw - 3), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        roundRectPath(ctx, lx, ly, el.w, el.h, rad);
+        ctx.stroke();
+        if (el.borderStyle === 'double') {
+          const insetB = bw + 3;
+          roundRectPath(ctx, lx + insetB, ly + insetB, Math.max(4, el.w - insetB * 2), Math.max(4, el.h - insetB * 2), Math.max(0, rad - 3));
+          ctx.stroke();
+        }
+      }
+      ctx.setLineDash([]);
+    }
+
+    ctx.restore();
+  }
+
+  return canvas;
+}
+
+// ==================== MULTI-PAGE PRINTING & PDF/PNG EXPORT ====================
+async function printSheetNow() {
+  showToast(`جاري تجهيز ${state.pages.length} صفحة للطباعة بدقة 300 DPI...`);
+  const pngUrls = [];
+  for (const pg of state.pages) {
+    const canvas = await renderPageToHighResCanvas(pg, 3);
+    pngUrls.push(canvas.toDataURL('image/png'));
+  }
+
+  // 1. Windows Desktop App (pywebview) native multi-page print wizard
+  if (window.pywebview && window.pywebview.api) {
+    try {
+      if (window.pywebview.api.print_pages_images) {
+        const res = await window.pywebview.api.print_pages_images(pngUrls);
+        if (res && res.ok) {
+          showToast('تم إرسال الصفحات إلى نافذة الطباعة في الويندوز');
+          return;
+        }
+      } else if (window.pywebview.api.print_sheet_image) {
+        const res = await window.pywebview.api.print_sheet_image(pngUrls[0]);
+        if (res && res.ok) {
+          showToast('تم فتح نافذة الطباعة في الويندوز');
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 2. Clean Multi-Page Isolated Print Iframe
+  let oldFrame = document.getElementById('cleanPrintIframe');
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'cleanPrintIframe';
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '1px';
+  iframe.style.height = '1px';
+  iframe.style.border = '0';
+  iframe.style.opacity = '0.01';
+  document.body.appendChild(iframe);
+
+  const p = PAPER_SIZES[state.paperKey];
+  const isLandscape = p.w > p.h;
+  const imgsHtml = pngUrls.map(src => `<div class="pg"><img src="${src}"></div>`).join('');
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><style>
+    @page { size: ${isLandscape ? 'landscape' : 'portrait'}; margin: 0; }
+    html, body { margin: 0; padding: 0; background: #fff; }
+    .pg { width: 100vw; height: 100vh; page-break-after: always; break-after: page; display: flex; align-items: center; justify-content: center; }
+    .pg:last-child { page-break-after: auto; break-after: auto; }
+    img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  </style></head><body>${imgsHtml}
+<style id="waraqati-mobile-patch">
+@media (max-width: 900px) {
+  body { height: auto !important; min-height: 100vh; overflow-y: auto !important; padding-bottom: 64px; }
+  .topbar { padding: 6px 8px; gap: 5px; }
+  .toolbar-group { flex-wrap: wrap; max-width: 100%; }
+  .studio-body { flex-direction: column !important; overflow: visible !important; height: auto !important; }
+  .sidebar-right, .sidebar-left, .center-stage {
+    width: 100% !important; max-width: 100% !important;
+    border: none !important; height: auto !important;
+  }
+  .center-stage { overflow-x: auto !important; padding-bottom: 20px; }
+  .studio-body[data-mob-tab="canvas"] .sidebar-right,
+  .studio-body[data-mob-tab="canvas"] .sidebar-left { display: none !important; }
+  .studio-body[data-mob-tab="tools"] .center-stage,
+  .studio-body[data-mob-tab="tools"] .sidebar-left { display: none !important; }
+  .studio-body[data-mob-tab="props"] .center-stage,
+  .studio-body[data-mob-tab="props"] .sidebar-right { display: none !important; }
+  .mob-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
+    background: #0f172a; border-top: 1px solid #334155;
+    display: flex; align-items: center; justify-content: space-around;
+    z-index: 9999; padding: 4px 6px; gap: 6px;
+  }
+  .mob-nav button {
+    flex: 1; height: 44px; border-radius: 10px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-family: inherit;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .mob-nav button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .statusbar { margin-bottom: 58px; font-size: 11px; flex-wrap: wrap; }
+}
+@media (min-width: 901px) { .mob-nav { display: none !important; } }
+</style>
+<script id="waraqati-mobile-js">
+(function() {
+  function initMobile() {
+    var bodyEl = document.querySelector('.studio-body');
+    if (!bodyEl || document.getElementById('mobNavBar')) return;
+    bodyEl.setAttribute('data-mob-tab', 'canvas');
+
+    var nav = document.createElement('div');
+    nav.id = 'mobNavBar';
+    nav.className = 'mob-nav';
+    var tabs = [
+      { id: 'canvas', label: '\u0627\u0644\u0648\u0631\u0642\u0629' },
+      { id: 'tools',  label: '\u0627\u0644\u0642\u0648\u0627\u0644\u0628 \u0648\u0627\u0644\u0623\u062f\u0648\u0627\u062a' },
+      { id: 'props',  label: '\u0627\u0644\u062e\u0635\u0627\u0626\u0635' }
+    ];
+    window.setMobTab = function(id) {
+      bodyEl.setAttribute('data-mob-tab', id);
+      Array.from(nav.children).forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === id);
+      });
+    };
+    tabs.forEach(function(t, i) {
+      var btn = document.createElement('button');
+      btn.textContent = t.label;
+      btn.setAttribute('data-tab', t.id);
+      if (i === 0) btn.className = 'active';
+      btn.onclick = function() { window.setMobTab(t.id); };
+      nav.appendChild(btn);
+    });
+    document.body.appendChild(nav);
+
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth > 900) return;
+      if (e.target.closest('.preset-card, .tool-btn, .grid-pill')) {
+        setTimeout(function() { window.setMobTab('canvas'); }, 80);
+      }
+    });
+
+    var dragging = false;
+    var stage = document.querySelector('.center-stage');
+    if (stage) {
+      stage.addEventListener('touchstart', function(e) {
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0];
+        var target = e.target;
+        var isEditable = target.isContentEditable && !target.classList.contains('resize-handle');
+        if (isEditable && document.activeElement === target) return;
+        if (target.closest('.resize-handle') || target.closest('[style*="position: absolute"]')) {
+          dragging = true;
+          target.dispatchEvent(new MouseEvent('mousedown', {
+            bubbles: true, cancelable: true, view: window,
+            clientX: t.clientX, clientY: t.clientY, button: 0
+          }));
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function(e) {
+        if (!dragging || e.touches.length !== 1) return;
+        var t = e.touches[0];
+        e.preventDefault();
+        window.dispatchEvent(new MouseEvent('mousemove', {
+          bubbles: true, cancelable: true, view: window,
+          clientX: t.clientX, clientY: t.clientY, button: 0
+        }));
+      }, { passive: false });
+
+      window.addEventListener('touchend', function() {
+        if (!dragging) return;
+        dragging = false;
+        window.dispatchEvent(new MouseEvent('mouseup', {
+          bubbles: true, cancelable: true, view: window, button: 0
+        }));
+      }, { passive: true });
+    }
+
+    if (window.AndroidBridge) {
+      var origSave = window.triggerDownloadOrSave;
+      window.triggerDownloadOrSave = async function(dataUrl, filename, filterDesc) {
+        if (window.AndroidBridge && window.AndroidBridge.saveBinaryFile) {
+          window.AndroidBridge.saveBinaryFile(dataUrl, filename);
+          return;
+        }
+        return origSave(dataUrl, filename, filterDesc);
+      };
+      window.printSheetNow = async function() {
+        showToast('\u062c\u0627\u0631\u064a \u062a\u062c\u0647\u064a\u0632 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0644\u0644\u0637\u0628\u0627\u0639\u0629...');
+        var pngUrls = [];
+        for (var i = 0; i < state.pages.length; i++) {
+          var canvas = await renderPageToHighResCanvas(state.pages[i], 3);
+          pngUrls.push(canvas.toDataURL('image/png'));
+        }
+        var p = PAPER_SIZES[state.paperKey];
+        var isLandscape = p.w > p.h;
+        var imgsHtml = pngUrls.map(function(src) { return '<div class="pg"><img src="' + src + '"></div>'; }).join('');
+        var printDoc = '<!DOCTYPE html><html><head><style>' +
+          '@page { size: ' + (isLandscape ? 'landscape' : 'portrait') + '; margin: 0; }' +
+          'html, body { margin: 0; padding: 0; background: #fff; }' +
+          '.pg { width: 100vw; height: 100vh; page-break-after: always; display: flex; align-items: center; justify-content: center; }' +
+          '.pg:last-child { page-break-after: auto; }' +
+          'img { width: 100%; height: 100%; object-fit: contain; display: block; }' +
+          '</style></head><body>' + imgsHtml + '</body></html>';
+        window.AndroidBridge.printHtml(printDoc);
+      };
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobile);
+  } else {
+    initMobile();
+  }
+})();
+</script>
+
+</body></html>`);
+  doc.close();
+
+  setTimeout(() => {
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+  }, 250);
+}
+
+async function exportPNG() {
+  showToast('جاري تصدير الصفحة الحالية بصيغة PNG عالية الدقة...');
+  const canvas = await renderPageToHighResCanvas(curPage(), 3);
+  const dataUrl = canvas.toDataURL('image/png');
+  await triggerDownloadOrSave(dataUrl, `WaraqatiPro_Page_${state.currentPageIdx + 1}.png`, 'PNG Image (*.png)');
+}
+
+async function exportPDF() {
+  showToast(`جاري إنشاء ملف PDF (${state.pages.length} صفحة) بدقة 300 DPI...`);
+  const canvases = [];
+  for (const pg of state.pages) {
+    canvases.push(await renderPageToHighResCanvas(pg, 3));
+  }
+  const p = PAPER_SIZES[state.paperKey];
+  const pdfDataUrl = buildMultiPagePdfDataUrl(canvases, p.ptW, p.ptH);
+  await triggerDownloadOrSave(pdfDataUrl, 'WaraqatiPro_Document.pdf', 'PDF Document (*.pdf)');
+}
+
+function buildMultiPagePdfDataUrl(canvases, pageW, pageH) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const offsets = [0];
+  let byteLen = 0;
+
+  function pushStr(s) {
+    const b = enc.encode(s);
+    chunks.push(b);
+    byteLen += b.length;
+  }
+  function pushBytes(b) {
+    chunks.push(b);
+    byteLen += b.length;
+  }
+
+  pushStr('%PDF-1.4\n');
+
+  // Object 1: Catalog
+  offsets.push(byteLen);
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  // Object 2: Pages root (Kids start at obj 3, 3 objects per page: Page, Image XObject, Content Stream)
+  const pageObjNums = canvases.map((_, idx) => 3 + idx * 3);
+  const kidsStr = pageObjNums.map(n => `${n} 0 R`).join(' ');
+  offsets.push(byteLen);
+  pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsStr}] /Count ${canvases.length} >>\nendobj\n`);
+
+  canvases.forEach((canvas, idx) => {
+    const pageObj = 3 + idx * 3;
+    const imgObj = pageObj + 1;
+    const contentObj = pageObj + 2;
+
+    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.95);
+    const b64 = jpegDataUrl.split(',')[1];
+    const binStr = atob(b64);
+    const imgBytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+    // Page Object
+    offsets.push(byteLen);
+    pushStr(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im${idx} ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`);
+
+    // Image XObject
+    offsets.push(byteLen);
+    pushStr(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+    pushBytes(imgBytes);
+    pushStr('\nendstream\nendobj\n');
+
+    // Content Stream
+    const contentStream = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im${idx} Do\nQ\n`;
+    offsets.push(byteLen);
+    pushStr(`${contentObj} 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+  });
+
+  const xrefPos = byteLen;
+  pushStr(`xref\n0 ${offsets.length}\n`);
+  pushStr('0000000000 65535 f \n');
+  for (let i = 1; i < offsets.length; i++) {
+    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  const total = new Uint8Array(byteLen);
+  let pos = 0;
+  for (const c of chunks) {
+    total.set(c, pos);
+    pos += c.length;
+  }
+
+  let binary = '';
+  const step = 0x8000;
+  for (let i = 0; i < total.length; i += step) {
+    binary += String.fromCharCode.apply(null, total.subarray(i, i + step));
+  }
+  const mime = 'application/pdf';
+  return `data:${mime};base64,` + btoa(binary);
+}
+
+async function triggerDownloadOrSave(dataUrl, filename, filterDesc) {
+  if (window.pywebview && window.pywebview.api && window.pywebview.api.save_binary_file) {
+    const res = await window.pywebview.api.save_binary_file(dataUrl, filename, filterDesc);
+    if (res && res.ok) {
+      showToast('تم حفظ الملف بنجاح: ' + res.path);
+    }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('تم تحميل الملف: ' + filename);
+}
+
+// Start Studio
+init();
+</script>
+
+<style id="waraqati-mobile-patch">
+@media (max-width: 900px) {
+  body { height: auto !important; min-height: 100vh; overflow-y: auto !important; padding-bottom: 64px; }
+  .topbar { padding: 6px 8px; gap: 5px; }
+  .toolbar-group { flex-wrap: wrap; max-width: 100%; }
+  .studio-body { flex-direction: column !important; overflow: visible !important; height: auto !important; }
+  .sidebar-right, .sidebar-left, .center-stage {
+    width: 100% !important; max-width: 100% !important;
+    border: none !important; height: auto !important;
+  }
+  .center-stage { overflow-x: auto !important; padding-bottom: 20px; }
+  .studio-body[data-mob-tab="canvas"] .sidebar-right,
+  .studio-body[data-mob-tab="canvas"] .sidebar-left { display: none !important; }
+  .studio-body[data-mob-tab="tools"] .center-stage,
+  .studio-body[data-mob-tab="tools"] .sidebar-left { display: none !important; }
+  .studio-body[data-mob-tab="props"] .center-stage,
+  .studio-body[data-mob-tab="props"] .sidebar-right { display: none !important; }
+  .mob-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
+    background: #0f172a; border-top: 1px solid #334155;
+    display: flex; align-items: center; justify-content: space-around;
+    z-index: 9999; padding: 4px 6px; gap: 6px;
+  }
+  .mob-nav button {
+    flex: 1; height: 44px; border-radius: 10px; border: 1px solid #334155;
+    background: #1e293b; color: #f8fafc; font-family: inherit;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .mob-nav button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .statusbar { margin-bottom: 58px; font-size: 11px; flex-wrap: wrap; }
+}
+@media (min-width: 901px) { .mob-nav { display: none !important; } }
+</style>
+<script id="waraqati-mobile-js">
+(function() {
+  function initMobile() {
+    var bodyEl = document.querySelector('.studio-body');
+    if (!bodyEl || document.getElementById('mobNavBar')) return;
+    bodyEl.setAttribute('data-mob-tab', 'canvas');
+
+    var nav = document.createElement('div');
+    nav.id = 'mobNavBar';
+    nav.className = 'mob-nav';
+    var tabs = [
+      { id: 'canvas', label: '\u0627\u0644\u0648\u0631\u0642\u0629' },
+      { id: 'tools',  label: '\u0627\u0644\u0642\u0648\u0627\u0644\u0628 \u0648\u0627\u0644\u0623\u062f\u0648\u0627\u062a' },
+      { id: 'props',  label: '\u0627\u0644\u062e\u0635\u0627\u0626\u0635' }
+    ];
+    window.setMobTab = function(id) {
+      bodyEl.setAttribute('data-mob-tab', id);
+      Array.from(nav.children).forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === id);
+      });
+    };
+    tabs.forEach(function(t, i) {
+      var btn = document.createElement('button');
+      btn.textContent = t.label;
+      btn.setAttribute('data-tab', t.id);
+      if (i === 0) btn.className = 'active';
+      btn.onclick = function() { window.setMobTab(t.id); };
+      nav.appendChild(btn);
+    });
+    document.body.appendChild(nav);
+
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth > 900) return;
+      if (e.target.closest('.preset-card, .tool-btn, .grid-pill')) {
+        setTimeout(function() { window.setMobTab('canvas'); }, 80);
+      }
+    });
+
+    var dragging = false;
+    var stage = document.querySelector('.center-stage');
+    if (stage) {
+      stage.addEventListener('touchstart', function(e) {
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0];
+        var target = e.target;
+        var isEditable = target.isContentEditable && !target.classList.contains('resize-handle');
+        if (isEditable && document.activeElement === target) return;
+        if (target.closest('.resize-handle') || target.closest('[style*="position: absolute"]')) {
+          dragging = true;
+          target.dispatchEvent(new MouseEvent('mousedown', {
+            bubbles: true, cancelable: true, view: window,
+            clientX: t.clientX, clientY: t.clientY, button: 0
+          }));
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', function(e) {
+        if (!dragging || e.touches.length !== 1) return;
+        var t = e.touches[0];
+        e.preventDefault();
+        window.dispatchEvent(new MouseEvent('mousemove', {
+          bubbles: true, cancelable: true, view: window,
+          clientX: t.clientX, clientY: t.clientY, button: 0
+        }));
+      }, { passive: false });
+
+      window.addEventListener('touchend', function() {
+        if (!dragging) return;
+        dragging = false;
+        window.dispatchEvent(new MouseEvent('mouseup', {
+          bubbles: true, cancelable: true, view: window, button: 0
+        }));
+      }, { passive: true });
+    }
+
+    if (window.AndroidBridge) {
+      var origSave = window.triggerDownloadOrSave;
+      window.triggerDownloadOrSave = async function(dataUrl, filename, filterDesc) {
+        if (window.AndroidBridge && window.AndroidBridge.saveBinaryFile) {
+          window.AndroidBridge.saveBinaryFile(dataUrl, filename);
+          return;
+        }
+        return origSave(dataUrl, filename, filterDesc);
+      };
+      window.printSheetNow = async function() {
+        showToast('\u062c\u0627\u0631\u064a \u062a\u062c\u0647\u064a\u0632 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0644\u0644\u0637\u0628\u0627\u0639\u0629...');
+        var pngUrls = [];
+        for (var i = 0; i < state.pages.length; i++) {
+          var canvas = await renderPageToHighResCanvas(state.pages[i], 3);
+          pngUrls.push(canvas.toDataURL('image/png'));
+        }
+        var p = PAPER_SIZES[state.paperKey];
+        var isLandscape = p.w > p.h;
+        var imgsHtml = pngUrls.map(function(src) { return '<div class="pg"><img src="' + src + '"></div>'; }).join('');
+        var printDoc = '<!DOCTYPE html><html><head><style>' +
+          '@page { size: ' + (isLandscape ? 'landscape' : 'portrait') + '; margin: 0; }' +
+          'html, body { margin: 0; padding: 0; background: #fff; }' +
+          '.pg { width: 100vw; height: 100vh; page-break-after: always; display: flex; align-items: center; justify-content: center; }' +
+          '.pg:last-child { page-break-after: auto; }' +
+          'img { width: 100%; height: 100%; object-fit: contain; display: block; }' +
+          '</style></head><body>' + imgsHtml + '</body></html>';
+        window.AndroidBridge.printHtml(printDoc);
+      };
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobile);
+  } else {
+    initMobile();
+  }
+})();
+</script>
+
+</body>
+</html>
